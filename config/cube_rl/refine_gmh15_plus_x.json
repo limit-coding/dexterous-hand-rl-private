@@ -1,0 +1,37 @@
+{
+  "training": {
+    "iterations": 1600,
+    "horizon": 40,
+    "epochs": 4,
+    "minibatch_size": 4096,
+    "learning_rate": 0.00008,
+    "gamma": 0.989,
+    "entropy_cost": 0.002,
+    "log_every": 5,
+    "save_every": 100,
+    "max_seconds": 14400
+  },
+  "environment": {
+    "seed": 2351,
+    "num_envs": 1024,
+    "episode_seconds": 60.0,
+    "reset_noise_m": 0.00125,
+    "orientation_jitter_rad": 0.175,
+    "action_gain_jitter": 0.15,
+    "delay_probability": 0.40,
+    "encoder_noise": 0.006,
+    "friction_jitter": 0.12,
+    "sample_hold_probability": 0.35,
+    "drop_penalty": 8.0,
+    "stall_cost": 0.35
+  },
+  "stress_test": {
+    "reset_noise_m": 0.0015,
+    "orientation_jitter_rad": 0.21,
+    "action_gain_jitter": 0.17,
+    "delay_probability": 0.50,
+    "encoder_noise": 0.008,
+    "friction_jitter": 0.16,
+    "sample_hold_probability": 0.50
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "serial": "H15R49G00039",
+  "source": "runs/gmh15_sim2real_20261205-060724/summary.json",
+  "condition": "unloaded, isolated motor sweeps",
+  "index_mcp": {
+    "measured_count_range": [
+      795,
+      1999
+    ],
+    "angle_samples": 7,
+    "distinct_count_groups": 4,
+    "correction_counts_degrees": [
+      [
+        462,
+        0.0
+      ],
+      [
+        795,
+        4.375015
+      ],
+      [
+        1999,
+        3.592031
+      ],
+      [
+        2461,
+        0.0
+      ]
+    ],
+    "fit": "Linear fit to grouped SDK-minus-simulation angle residuals, joined to the existing curve outside the measured band."
+  },
+  "thumb_mcp_observation": {
+    "requested_counts": 1200,
+    "measured_counts_at_stop": 1021,
+    "peak_motor_current_sdk_units": 518,
+    "applied_to_simulator": false
+  }
+}

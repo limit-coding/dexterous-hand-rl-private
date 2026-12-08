@@ -282,3 +282,65 @@ def test_30hz_keeps_current_stop_and_slew(monkeypatch):
         frame['timestamp'] = _t.time()
         ctrl.tick(frame)
     assert not ctrl.active and not hand.enabled
+
+
+def test_raw_motor_arm_does_not_require_joint_fk():
+    import time as _t
+    hand = MotorHand()
+    clock = {'t': 10.}
+    ctrl = Controller(hand, 1, vendor_tests.FakeKin(), 'right', 'E', 'POSITION', list, lambda v: ('speed', v),
+                      clock=lambda: clock['t'])
+    frame = dict(connected=True, joint_error='官方编码器正解失败', timestamp=_t.time(), joints_degrees=[],
+                 motor_positions=[0, 0, 8, 0, 2, 0, 0], motor_current=[0] * 7)
+    ctrl.last_init_result = 1
+    ctrl.arm(vendor_tests.OWNER, frame, raw_motor=True)
+    assert ctrl.active and ctrl.motor_target == [0, 0, 8, 0, 2, 0, 0]
+    clock['t'] += .11
+    ctrl.last_heartbeat = clock['t']
+    frame['timestamp'] = _t.time()
+    ctrl.tick(frame)
+    assert ctrl.active and ctrl.command_count == 1
+
+
+def test_initialize_clears_recoverable_preexisting_warning():
+    class WarnHand(LatchedHand):
+        def __init__(self):
+            super().__init__()
+            self.status = 2
+            self.faults = ['ErrorCode.NORM_POS_NEGA_WARN']
+
+        def checkHandStatus(self, a):
+            return self.status
+
+        def initMotorPosition(self, a):
+            res = super().initMotorPosition(a)
+            if res == 1:
+                self.status = 1
+                self.faults = []
+            return res
+
+    hand = WarnHand()
+    ctrl = make(hand)
+    ctrl.initialize(vendor_tests.OWNER)
+    assert ctrl.last_init_result == 1 and ctrl.error is None
+    assert ctrl.initialization_diagnostics['status_before'] == 2
+    assert ctrl.initialization_diagnostics['faults_before'] == ['ErrorCode.NORM_POS_NEGA_WARN']
+    assert ctrl.initialization_diagnostics['faults_after'] == []
+    assert [c[0] for c in hand.calls] == ['clear', 'initialize', 'disable']
+
+
+def test_failed_init_reports_stalled_motor_current():
+    from types import SimpleNamespace
+
+    class StalledHand(LatchedHand):
+        def getMotorActualCurrent(self, a):
+            return 1, SimpleNamespace(motor1_current=-612, motor2_current=0, motor3_current=0,
+                                      motor4_current=0, motor5_current=0, motor6_current=0, motor7_current=0)
+
+    hand = StalledHand()
+    hand.init_result = 0
+    ctrl = make(hand)
+    ctrl.initialize(vendor_tests.OWNER)
+    assert ctrl.last_init_result == 0
+    assert '电机1(-612)' in ctrl.error
+    assert ctrl.initialization_diagnostics['current_after'][0] == -612

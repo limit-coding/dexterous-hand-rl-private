@@ -1,0 +1,87 @@
+{
+  "name": "GMH15 右手 · 54 mm 方块初始稳握",
+  "side": "right",
+  "calibrated_hand": "H15R49G00039",
+  "motor_order": [
+    "index",
+    "middle",
+    "ring",
+    "little",
+    "thumb CMC",
+    "thumb MCP",
+    "thumb IP"
+  ],
+  "motor_counts": [
+    1999,
+    2099,
+    2041,
+    5475,
+    7069,
+    0,
+    3384
+  ],
+  "sim_motor_counts": [
+    1665,
+    1829,
+    1756,
+    6890,
+    6301,
+    5992,
+    5844
+  ],
+  "real_measured_joints_deg": [
+    30.0,
+    0.0,
+    0.0,
+    26.4,
+    1.3,
+    0.7,
+    25.8,
+    1.0,
+    0.5,
+    63.7,
+    1.3,
+    0.7,
+    76.7,
+    0.0,
+    32.6
+  ],
+  "real_tuning_note": "2026-11-27 真机手摆示教实测：四指 [1999, 2099, 2041, 5475] 托底+小指侧挡，拇指 [CMC=7069, MCP=0, IP=3384] 避开食指、从外侧对置。",
+  "initial_closure": [
+    0.16648900903651853,
+    0.18294644205234065,
+    0.1755583705060416,
+    0.6890298383347329,
+    0.626451351246288,
+    0.8470191222306149,
+    0.7023598018365377
+  ],
+  "simulation_hold_seconds": 0.6,
+  "cube_edge_mm": 54,
+  "placement": {
+    "frame": "right_palm_link (URDF origin)",
+    "cube_center_mm": [
+      3.22513,
+      70.56836,
+      -138.22714
+    ],
+    "cube_orientation_xyzw": [
+      -0.707106781,
+      -0.0,
+      -0.0,
+      0.707106781
+    ],
+    "sim_world_offset_from_reference_mm": [
+      -0.6,
+      6.6,
+      5.1
+    ],
+    "sim_world_cube_center_mm": [
+      3.22513,
+      138.22714,
+      290.56836
+    ]
+  },
+  "policy_checkpoint": "fusion_spawnppo18_iter12.pt",
+  "hardware_grasp_verified": false
+}

@@ -1,0 +1,16 @@
+{
+  "params": "mujoco_playground/logs/AeroCubeRotateZAxis-20261115-130811-repro_s1/checkpoints/000066846720",
+  "env": "AeroCubeRotateZAxis",
+  "num_envs": 256,
+  "steps": 500,
+  "seconds": 25.0,
+  "domain_randomize": false,
+  "zero_action": false,
+  "drop_count": 6,
+  "net_z_rotation_rad_mean": 17.475614665134543,
+  "net_z_rotation_rad_median": 17.624856621165236,
+  "rotation_rate_rad_per_s_mean": 0.6990245866053817,
+  "seconds_per_turn_median": 8.91239208668834,
+  "fraction_at_least_one_turn": 0.98828125,
+  "fraction_positive": 1.0
+}

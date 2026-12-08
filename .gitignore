@@ -1,5 +1,5 @@
 # Local Python environments and generated caches
-.venv/
+.venv*
 venv/
 __pycache__/
 *.py[cod]
@@ -14,11 +14,35 @@ __pycache__/
 .claude/
 .idea/
 .vscode/
-.env
-.env.*
-!.env.example
+.env*
+.aws/
+.ssh/
+.netrc
+.npmrc
+.pypirc
+.git-credentials
+.secrets*
+credentials
+credentials.*
+*_credentials.*
+secrets
+secrets.*
+*_secrets.*
+service-account*.json
+service_account*.json
+id_dsa*
+id_ecdsa*
+id_ed25519*
+id_rsa*
 *.pem
 *.key
+*.p12
+*.pfx
+*.jks
+
+# Third-party working copies
+/aero-hand-open/
+/simtoolreal/
 
 # Recordings, diagnostics and old workspace copies stay local
 /runs/*
@@ -27,10 +51,26 @@ __pycache__/
 /runs/mac_driver/*
 !/runs/mac_driver/.gitkeep
 /backups/
+/result.json
 *.log
+*.mp4
+*.mov
+
+# Model weights, datasets and build artifacts
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.hdf5
+*.h5
+*.npz
+*.pkl
+*.bin
+*.whl
 
 # Large SDK installers and duplicate CAD exports
 *.zip
+*.tar*
 *.rar
 *.deb
 *.crdownload

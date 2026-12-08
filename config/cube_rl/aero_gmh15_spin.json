@@ -1,0 +1,39 @@
+{
+  "task": "spin",
+  "env": {
+    "scene": {
+      "control": "tendon7",
+      "collision": "mesh",
+      "timestep": 0.002,
+      "cube_edge": 0.054,
+      "cube_mass": 0.12,
+      "friction": 0.8,
+      "kp": 5.0,
+      "kv": 0.08,
+      "torque_limit": 0.35,
+      "dip_ratio": 0.9375
+    },
+    "num_envs": 1024,
+    "device": "cuda:0",
+    "backend": "warp",
+    "seed": 0,
+    "control_dt": 0.05,
+    "episode_seconds": 25.0,
+    "cube_position": [0.0038251281, 0.1316271403, 0.2854683581],
+    "initial_closure": [0.1664890090, 0.1829464421, 0.1755583705, 0.6890298383, 0.6264513512, 0.8470191222, 0.7023598018],
+    "reset_noise_m": 0.001,
+    "spin_axis": [1, 0, 0],
+    "residual_scale": [0.20, 0.20, 0.24, 0.24, 0.20, 0.24, 0.20],
+    "position_limit_m": 0.085
+  },
+  "iterations": 7325,
+  "horizon": 40,
+  "epochs": 4,
+  "minibatch_size": 4096,
+  "learning_rate": 0.0003,
+  "gamma": 0.97,
+  "entropy_cost": 0.003,
+  "log_every": 10,
+  "save_every": 100,
+  "max_seconds": 25200
+}

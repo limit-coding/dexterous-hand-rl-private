@@ -42,7 +42,7 @@ def make_server(fake):
             if self.path == "/api/teleop/config":
                 return self._json({"token": "tok", "limits_degrees": fake.limits})
             if self.path == "/api/state":
-                j15 = [0.0] * 15
+                j15 = getattr(fake, "joints_degrees", [0.0] * 15)
                 return self._json({"hands": {"right": {"joints_degrees": j15, "motor_positions": [0] * 7,
                                                        "motor_enabled": fake.active,
                                                        "device_diagnostics": {"faults": fake.faults},
@@ -275,3 +275,18 @@ def test_hold_detaches_without_stop_and_release_works(env):
         assert not fake.holding
     finally:
         stop_flag.set()
+
+
+def test_motor_mode_works_when_joint_fk_unavailable(env):
+    fake, url = env
+    fake.joints_degrees = []
+    d = GMH15HttpDriver(url, "right", hardware_enabled=True, send_hz=50, motor_mode=True)
+    q = d.connect()
+    assert q.shape == (11,) and d.feedback["measured"] == []
+    try:
+        q2 = d.arm()
+        assert q2.shape == (11,) and d.armed
+        arm_post = next(p for p in fake.posts if p["action"] == "arm")
+        assert arm_post.get("raw_motor") is True
+    finally:
+        d.close()

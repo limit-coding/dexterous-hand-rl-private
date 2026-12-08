@@ -1,0 +1,56 @@
+name: GMH15Cube
+physics_engine: ${..physics_engine}
+env:
+  numEnvs: 768
+  envSpacing: 0.7
+  episodeLength: 500
+  control: measured7
+  # Aero Hand Open rotate_z recipe ported to GMH15: continuous rotation about a
+  # fixed world axis, proprioceptive actor input, bounded residual around the grasp.
+  targetDegrees: 15
+  targetToleranceDegrees: 5
+  initialToleranceDegrees: 5
+  rewardMode: spin
+  spinAxis: [0, 0, 1]
+  spinActionRateScale: 1.0
+  spinDropPenalty: 100.0
+  spinMaxRate: 2.0          # rad/s; rewarded rotation per step is capped at this rate
+  spinPositionRadius: 0.02  # m; no rotation reward once the cube leaves the grasp
+  spinPositionScale: 0.0    # per s per m beyond spinPositionFreeRadius; 0 disables
+  spinPositionFreeRadius: 0.01
+  jointStiffness: 5.0       # position servo gains shared by all 15 joints (code defaults)
+  jointDamping: 0.08
+  jointEffort: 0.35
+  jointVelocityLimit: 20.0  # rad/s; 20 is effectively unlimited
+  obsMode: proprio
+  goalSwitch: immediate
+  augmentedState: false
+  actionMode: residual
+  residualScale: [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4]
+  actionDelta: 0.05
+  friction: 0.8
+  controlFrequencyInv: 4
+  clipObservations: 10.0
+  clipActions: 1.0
+  enableCameraSensors: false
+  goodResetBoundary: 0
+sim:
+  dt: 0.005
+  substeps: 5
+  up_axis: z
+  use_gpu_pipeline: true
+  gravity: [0.0, 0.0, -9.81]
+  physx:
+    num_threads: 4
+    solver_type: 1
+    use_gpu: true
+    num_position_iterations: 8
+    num_velocity_iterations: 2
+    contact_offset: 0.0005
+    rest_offset: 0.0
+    bounce_threshold_velocity: 0.2
+    max_depenetration_velocity: 1.0
+    default_buffer_size_multiplier: 5.0
+    max_gpu_contact_pairs: 8388608
+    num_subscenes: 4
+    contact_collection: 2

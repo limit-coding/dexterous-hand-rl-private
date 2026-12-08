@@ -1,0 +1,22 @@
+[
+  {
+    "run": "official_training_smoke",
+    "checkpoint": "/mnt/sdg/lc/home/simtoolreal-gmh15-20261114/artifacts/official_training_smoke/runs/00_SimToolRealLSTMAsymmetric_measured7_s0/nn/last_00_SimToolRealLSTMAsymmetric_measured7_s0_ep_5_rew__20.7_.pth",
+    "sha256": "db3a94b50187c6ad8f0762650b4af6b25b5f52fc1e795dc6be3514c9578ffb6d",
+    "epoch": 5,
+    "frame": 7680,
+    "model_tensors_finite": true,
+    "optimizer_max_step": 40.0,
+    "nonzero_optimizer_moments": 20
+  },
+  {
+    "run": "gmh_training_smoke_v3",
+    "checkpoint": "/mnt/sdg/lc/home/simtoolreal-gmh15-20261114/artifacts/gmh_training_smoke_v3/runs/00_GMH15Cube_measured7_s0/nn/last_00_GMH15Cube_measured7_s0_ep_5_rew_-inf.pth",
+    "sha256": "9a443ff79d8ba394d85f3497bf7e266135770b687f4723cb0ada92b6745df021",
+    "epoch": 5,
+    "frame": 7680,
+    "model_tensors_finite": true,
+    "optimizer_max_step": 39.0,
+    "nonzero_optimizer_moments": 20
+  }
+]

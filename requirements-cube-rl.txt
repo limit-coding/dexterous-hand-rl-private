@@ -1,0 +1,4 @@
+-r requirements.txt
+torch>=2.7
+# GPU simulation uses the existing isolated A800 MuJoCo/Warp 3.11 runtime.
+# Native CPU diagnostics work with the project's MuJoCo installation.

@@ -65,8 +65,11 @@ class Hand:
                 pass
             self._hb_stop.wait(0.1)
 
-    def arm(self):
-        r = self.post(dict(action="arm", control_enabled=True))
+    def arm(self, raw_motor=False):
+        body = dict(action="arm", control_enabled=True)
+        if raw_motor:
+            body["raw_motor"] = True
+        r = self.post(body)
         if not r.get("accepted"):
             raise RuntimeError(f"arm rejected: {r}")
         self._hb_stop.clear()

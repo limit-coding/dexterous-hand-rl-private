@@ -1,0 +1,17 @@
+{
+  "velocity": 0.0,
+  "armature": 0.0001,
+  "envs": 4,
+  "invalid_envs_per_step": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ]
+}

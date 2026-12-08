@@ -1,0 +1,16 @@
+{
+  "params": "released_params",
+  "env": "AeroCubeRotateZAxis",
+  "num_envs": 256,
+  "steps": 500,
+  "seconds": 25.0,
+  "domain_randomize": false,
+  "zero_action": false,
+  "drop_count": 46,
+  "net_z_rotation_rad_mean": 32.053416780146705,
+  "net_z_rotation_rad_median": 34.04397451824025,
+  "rotation_rate_rad_per_s_mean": 1.2821366712058682,
+  "seconds_per_turn_median": 4.614021567761683,
+  "fraction_at_least_one_turn": 0.98046875,
+  "fraction_positive": 0.99609375
+}

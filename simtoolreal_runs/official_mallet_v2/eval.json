@@ -1,0 +1,66 @@
+{
+  "episodes": [
+    {
+      "episode": 0,
+      "steps": 799,
+      "goals": 36,
+      "max_goals": 36
+    },
+    {
+      "episode": 1,
+      "steps": 668,
+      "goals": 36,
+      "max_goals": 36
+    },
+    {
+      "episode": 2,
+      "steps": 701,
+      "goals": 36,
+      "max_goals": 36
+    },
+    {
+      "episode": 3,
+      "steps": 840,
+      "goals": 36,
+      "max_goals": 36
+    },
+    {
+      "episode": 4,
+      "steps": 887,
+      "goals": 36,
+      "max_goals": 36
+    },
+    {
+      "episode": 5,
+      "steps": 661,
+      "goals": 36,
+      "max_goals": 36
+    },
+    {
+      "episode": 6,
+      "steps": 698,
+      "goals": 36,
+      "max_goals": 36
+    },
+    {
+      "episode": 7,
+      "steps": 723,
+      "goals": 36,
+      "max_goals": 36
+    },
+    {
+      "episode": 8,
+      "steps": 670,
+      "goals": 36,
+      "max_goals": 36
+    },
+    {
+      "episode": 9,
+      "steps": 735,
+      "goals": 36,
+      "max_goals": 36
+    }
+  ],
+  "avg_goal_pct": 100.0,
+  "source": "upstream DexToolBench task and success criteria"
+}

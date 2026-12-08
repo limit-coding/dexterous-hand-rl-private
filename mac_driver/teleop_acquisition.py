@@ -119,9 +119,10 @@ def hardware_worker(side, port, expected_sn, states, statuses, targets, heartbea
                 joint_error=None if valid else ('官方编码器正解失败（7路电机反馈均为0，未执行初始化）' if all(v==0 for v in motors) else '官方编码器正解失败'),
                 joint_source='SDK forwardKinematicParse: measured motors + encoders')
             frame['device_diagnostics']=device_diagnostics
-            if motor_only:            # every frame: raw motor page shows load / end stops live
-                cur_ret, cur = hand.getMotorActualCurrent(addr)
-                frame['motor_current'] = [getattr(cur, f'motor{i}_current') for i in range(1, 8)] if cur_ret == 1 else None
+            cur_ret, cur = hand.getMotorActualCurrent(addr)
+            frame['motor_current'] = [getattr(cur, f'motor{i}_current') for i in range(1, 8)] if cur_ret == 1 else None
+            if controller.active and frame['motor_current'] is None:
+                raise RuntimeError('电流反馈读取失败，停止控制')
             # Drain a bounded batch; target requests remain separate from display preview targets.
             for _ in range(16):
                 try: command = commands.get_nowait()
@@ -138,9 +139,10 @@ def hardware_worker(side, port, expected_sn, states, statuses, targets, heartbea
                         hb = heartbeats.get(side, {})
                         if hb.get('owner') != command['owner'] or time.monotonic()-hb.get('time',0) > .4:
                             raise ValueError('启用请求已过期')
-                        controller.arm(command['owner'], frame)
+                        controller.arm(command['owner'], frame, raw_motor=bool(command.get('raw_motor')))
                         if stop_event.is_set():controller.stop('启用期间收到停止请求')
-                        targets[side] = dict(angles_degrees=controller.target, timestamp=time.time())
+                        if controller.target is not None:
+                            targets[side] = dict(angles_degrees=controller.target, timestamp=time.time())
                     elif command['action'] == 'target':
                         controller.set_target(command['owner'], command['sequence'], command['angles_degrees'])
                     elif command['action'] == 'motor_target':

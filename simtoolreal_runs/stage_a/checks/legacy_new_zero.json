@@ -1,0 +1,36 @@
+{
+  "task": "GMH15Cube",
+  "mode": "zero",
+  "envs": 64,
+  "steps": 499,
+  "overrides": [],
+  "reward_sum_per_env": 0.06514120401948276,
+  "goals_reached": 0,
+  "drop_count": 0,
+  "tolerance_degrees": 10.0,
+  "rotation_toward_goal_deg_per_env": 0.21024066220479654,
+  "cumulative_terms_per_env": {
+    "keypoint_progress": 0.07694198377430439,
+    "success": 0.0,
+    "drop": 0.0,
+    "joint_velocity": -0.011800777678217855,
+    "reward_total": 0.06514120401948276,
+    "rotation_toward_goal_deg": 0.21024066220479654,
+    "rotation_traveled_deg": 24.823353182524443,
+    "tip_contacts_mean": 4.845094248652458,
+    "actuator_at_limit_fraction": 0.0,
+    "goals_reached": 0.0
+  },
+  "reward_trace_first10": [
+    0.054049160331487656,
+    0.013126969337463379,
+    0.0030824628192931414,
+    0.002285022521391511,
+    0.0007843502680771053,
+    3.217533230781555e-05,
+    2.721831879171077e-05,
+    3.137219755444676e-05,
+    2.2818228899268433e-05,
+    2.361381302762311e-05
+  ]
+}

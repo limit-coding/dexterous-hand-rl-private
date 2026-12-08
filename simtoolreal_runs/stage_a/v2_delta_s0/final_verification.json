@@ -1,0 +1,13 @@
+{
+  "selection": "final",
+  "source": "artifacts/stage_a/v2_delta_s0/runs/00_GMH15CubeV2_measured7_s0/nn/last_00_GMH15CubeV2_measured7_s0_ep_1000_rew__143.92_.pth",
+  "source_sha256": "9f79f352988df2720a0b4e293ec6f2467eed52fa1d21ffbf7948875a81971445",
+  "model_sha256": "5b7120259089bf597499880b423635524cff2abeccb6de3dfeb10a7e4d31e39b",
+  "epoch": 1000,
+  "frame": 12288000,
+  "all_model_and_critic_tensors_finite": true,
+  "optimizer_max_step": 7996.0,
+  "optimizer_nonzero_moments": 20,
+  "last_learning_rate": 0.00015000000000000001,
+  "training_tolerance_radians": 0.08726646259971647
+}

@@ -12,9 +12,13 @@ td:first-child,th:first-child{text-align:left}input[type=range]{width:320px}inpu
 .j{display:inline-block;min-width:150px;margin:2px 10px 2px 0}
 </style></head><body>
 <h1>GMH15 电机直接控制（原始位置 0–10000）</h1>
-<div class="btns"><button id="init">位置初始化</button><button id="arm">▶ 使能</button><button id="stop">■ 停止（空格 / Esc）</button>
+<div class="btns"><button id="init">位置初始化</button><button id="arm">▶ 使能</button><button id="hold" disabled>✊ 保持握持</button><button id="release" disabled>✋ 松开</button><button id="stop">■ 停止（空格 / Esc）</button>
 <button id="zero">全部回 0</button></div>
 <div id="st">连接中…</div><div id="msg"></div>
+<div class="box"><label>右手握姿配置 <input type="file" id="poseFile" accept=".json,application/json"></label>
+<button id="posePreset" type="button">载入 54mm 方块默认握姿</button>
+<span id="posePreview"></span> <button id="poseStep" disabled>向握姿迈一步</button>
+<div>载入只预览。每点一次从实际位置向七路目标同步靠近，单路最多 500 计数。握稳后可点「✊ 保持握持」锁定（切走页面不松手），结束点「✋ 松开」。</div></div>
 <table><thead><tr><th>电机</th><th>目标</th><th></th><th>发送中</th><th>实际位置</th><th>电流</th><th>微调</th></tr></thead><tbody id="tb"></tbody></table>
 <div class="box"><b>关节角（SDK 正解，度）</b> — 看远端关节是否跟着弯：<div id="joints"></div></div>
 <div class="box"><b>8 路磁编码器原始值</b>（括号内为相对“使能时”的变化）：<div id="enc"></div></div>
@@ -23,11 +27,56 @@ td:first-child,th:first-child{text-align:left}input[type=range]{width:320px}inpu
 关掉或切走这个页面会自动停止。</div>
 <script>
 const NAMES=['1 食指','2 中指','3 无名指','4 小指','5 拇指 CMC','6 拇指 MCP','7 拇指 IP'];
+const poseOrder=['index','middle','ring','little','thumb CMC','thumb MCP','thumb IP'];
 const JN=['食指 MCP','食指 PIP','食指 DIP','中指 MCP','中指 PIP','中指 DIP','无名指 MCP','无名指 PIP','无名指 DIP','小指 MCP','小指 PIP','小指 DIP','拇指 CMC','拇指 MCP','拇指 IP'];
 const $=id=>document.getElementById(id);
 const owner=sessionStorage.rawOwner||(sessionStorage.rawOwner='raw-ui-'+crypto.randomUUID());
 let config=null,frame=null,status=null,owned=false,seq=Date.now(),target=null,dirty=false,encBase=null,lastSend=0;
 const msg=(t,e=false)=>{$('msg').textContent=t;$('msg').className=e?'err':''};
+const DEFAULT_CUBE54_COUNTS=[1999,2099,2041,5475,7069,0,3384];
+let graspCounts=null;
+function applyGraspCounts(counts,label=''){
+ if(!Array.isArray(counts)||counts.length!==7||config?.motor_hi?.length!==7
+    ||!counts.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=config.motor_hi[i])){
+  throw Error('请核对右手电机顺序和七路计数范围');
+ }
+ graspCounts=counts.slice();
+ $('posePreview').textContent=(label?label+'：':'')+graspCounts.join(' / ');
+ $('poseStep').disabled=!canStep();
+}
+$('posePreset').onclick=()=>{
+ try{applyGraspCounts(DEFAULT_CUBE54_COUNTS,'54mm方块');msg('已载入 54mm 方块默认握姿预览（未驱动电机）')}
+ catch(err){$('posePreview').textContent='读取失败：'+err.message}
+};
+$('poseFile').onchange=async event=>{
+ const file=event.target.files[0];
+ graspCounts=null;
+ $('poseStep').disabled=true;
+ $('posePreview').textContent='';
+ if(!file)return;
+ try{
+  const pose=JSON.parse(await file.text());
+  if(event.target.files[0]!==file)return;
+  if(pose.side!=='right'||JSON.stringify(pose.motor_order)!==JSON.stringify(poseOrder)){
+   throw Error('请核对右手电机顺序和七路计数范围');
+  }
+  applyGraspCounts(pose.motor_counts,pose.name||'');
+ }catch(err){$('posePreview').textContent='读取失败：'+err.message}
+};
+function canStep(){
+ return graspCounts&&owned&&!status?.holding&&!status?.releasing&&frame?.connected&&frame.age_ms<600&&frame.motor_positions?.length===7
+  &&frame.motor_positions.every(Number.isFinite)&&status?.last_init_result===1;
+}
+$('poseStep').onclick=()=>{
+ if(!canStep())return;
+ const actual=frame.motor_positions;
+ const delta=graspCounts.map((goal,i)=>goal-actual[i]);
+ const fraction=500/Math.max(500,...delta.map(Math.abs));
+ target=actual.map((v,i)=>Math.round(v+delta[i]*fraction));
+ target.forEach((v,i)=>{$('r'+i).value=v;$('n'+i).value=v});
+ dirty=true;
+ send();
+};
 async function post(action,extra={},keepalive=false,retry=true){
  const r=await fetch('/api/teleop',{method:'POST',headers:{'Content-Type':'application/json','X-Teleop-Token':config.token},
   body:JSON.stringify({action,side:'right',owner,...extra}),keepalive});
@@ -52,34 +101,46 @@ async function send(){if(!owned||!dirty||Date.now()-lastSend<90)return;lastSend=
  try{await post('motor_target',{control_enabled:true,sequence:++seq,motor_counts:target})}catch(e){msg('发送失败：'+e.message,true)}}
 setInterval(send,100);
 $('init').onclick=async()=>{try{await post('initialize',{confirm_initialization:true});msg('位置初始化中（约 2 秒，手指会回零）…')}catch(e){msg(e.message,true)}};
-$('arm').onclick=async()=>{try{await post('arm',{control_enabled:true});msg('正在使能…')}catch(e){msg(e.message,true)}};
+$('arm').onclick=async()=>{try{await post('arm',{control_enabled:true,raw_motor:true});msg('正在使能…')}catch(e){msg(e.message,true)}};
+$('hold').onclick=async()=>{try{await post('hold',{control_enabled:true});msg('已请求保持握持（服务端冻结当前握姿，切走页面也不会松手）')}catch(e){msg(e.message,true)}};
+$('release').onclick=async()=>{try{await post('release',{control_enabled:true});msg('正在缓慢松开并失能…')}catch(e){msg(e.message,true)}};
 $('stop').onclick=stop;
-$('zero').onclick=()=>{if(target)for(let i=0;i<7;i++)setT(i,0)};
+$('zero').onclick=()=>{if(target&&!status?.holding&&!status?.releasing)for(let i=0;i<7;i++)setT(i,0)};
 document.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Escape')&&e.target.tagName!=='INPUT'){e.preventDefault();stop()}});
-function leave(){if(owned){owned=false;post('stop',{},true).catch(()=>{})}}
+function leave(){if(owned&&!status?.holding&&!status?.releasing){owned=false;post('stop',{},true).catch(()=>{})}}
 addEventListener('pagehide',leave);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')leave()});
-setInterval(()=>{if(owned)post('heartbeat',{control_enabled:true}).catch(()=>{})},150);
+setInterval(()=>{if(owned&&!status?.holding&&!status?.releasing)post('heartbeat',{control_enabled:true}).catch(()=>{})},150);
 function render(){
  if(!tbBuilt)build();
  if(config?.motor_hi)config.motor_hi.forEach((h,i)=>{$('r'+i).max=h;$('n'+i).max=h});
  const fresh=frame&&frame.connected&&frame.age_ms<600;const was=owned;
+ const holding=Boolean(status?.holding),releasing=Boolean(status?.releasing);
  owned=Boolean(status?.active&&status.owner===owner);
+ $('poseStep').disabled=!canStep();
  if(owned&&!was){target=(status.motor_sent||frame.motor_positions).slice();encBase=(frame.magnetic_encoders||[]).slice();
-  for(let i=0;i<7;i++){$('r'+i).value=target[i];$('n'+i).value=target[i]}msg('已使能：拖动滑块控制，空格/Esc 停止')}
+  for(let i=0;i<7;i++){$('r'+i).value=target[i];$('n'+i).value=target[i]}msg('已使能：拖动滑块或点「向握姿迈一步」，握稳可点「✊ 保持握持」，空格/Esc 急停')}
  if(!owned&&was&&status?.error)msg('已失能：'+status.error,true);
  const other=status?.active&&!owned;
  $('arm').disabled=!fresh||status?.active||status?.last_init_result!==1;$('init').disabled=!fresh||status?.active;
- $('zero').disabled=!owned;NAMES.forEach((_,i)=>{$('r'+i).disabled=!owned;$('n'+i).disabled=!owned});
+ $('hold').disabled=!owned||holding||releasing;
+ $('release').disabled=!fresh||!(holding||releasing||owned);
+ const editable=owned&&!holding&&!releasing;
+ $('zero').disabled=!editable;NAMES.forEach((_,i)=>{$('r'+i).disabled=!editable;$('n'+i).disabled=!editable});
+ const cur=frame?.motor_current||frame?.device_diagnostics?.actual_current||[];const lim=frame?.device_diagnostics?.max_current||[];
+ const idleHot=!status?.active?cur.map((c,i)=>c!=null&&Math.abs(c)>300?`${NAMES[i]}(${c})`:null).filter(Boolean):[];
  $('st').innerHTML=!fresh?'<span class=err>没有新鲜的设备反馈</span>':
-  (owned?'<span class=hot>已使能（本页控制中）</span>':other?'<span class=err>另一个程序正在控制，先在那边停止</span>':
-  (status?.last_init_result===1?'未使能（点 ▶ 使能）':'未初始化（先点 位置初始化）'))+
+  (holding?`<span class=hot>✊ 保持握持中（剩余 ${status.hold_remaining_s??'—'} 秒，点 ✋ 松开 或 ■ 停止）</span>`:
+   releasing?'<span class=hot>✋ 正在松开并失能…</span>':
+   owned?'<span class=hot>已使能（本页控制中）</span>':
+   other?'<span class=err>另一个程序正在控制，先在那边停止</span>':
+   (status?.last_init_result===1?'未使能（点 ▶ 使能）':'未初始化（先点 位置初始化）'))+
   ` · 故障 ${frame?.device_diagnostics?.faults?.length?JSON.stringify(frame.device_diagnostics.faults):'无'}`+
+  (idleHot.length?` · <span class=err>未使能异常电流：${idleHot.join('、')}（疑似零位卡滞，请轻活动对应手指或断电重启）</span>`:'')+
   (status?.error?` · <span class=err>${status.error}</span>`:'');
  $('slew').textContent=status?.motor_slew_cps??'—';$('maxerr').textContent=status?.motor_max_error??'—';$('curstop').textContent=status?.current_stop??'—';
- const cur=frame?.motor_current||frame?.device_diagnostics?.actual_current||[];const lim=frame?.device_diagnostics?.max_current||[];
- if(!owned&&frame?.motor_positions)for(let i=0;i<7;i++){$('r'+i).value=frame.motor_positions[i];$('n'+i).value=frame.motor_positions[i]}
- for(let i=0;i<7;i++){$('a'+i).textContent=frame?.motor_positions?.[i]??'—';$('s'+i).textContent=owned&&status.motor_sent?status.motor_sent[i]:'—';
-  const c=cur[i];$('c'+i).textContent=c==null?'—':c;$('c'+i).className=(c!=null&&lim[i]&&Math.abs(c)>.6*(status?.current_stop||1000))?'hot':''}
+ if(!editable&&frame?.motor_positions)for(let i=0;i<7;i++){$('r'+i).value=frame.motor_positions[i];$('n'+i).value=frame.motor_positions[i]}
+ for(let i=0;i<7;i++){$('a'+i).textContent=frame?.motor_positions?.[i]??'—';$('s'+i).textContent=(status?.active&&status.motor_sent)?status.motor_sent[i]:'—';
+  const c=cur[i];$('c'+i).textContent=c==null?'—':c;$('c'+i).className=(c!=null&&((!status?.active&&Math.abs(c)>300)||(lim[i]&&Math.abs(c)>.6*(status?.current_stop||1000))))?'hot':''}
  const jd=frame?.joints_degrees||[];$('joints').innerHTML=jd.length?JN.map((n,i)=>`<span class=j>${n}: ${jd[i].toFixed(1)}</span>`).join(''):(frame?.joint_error||'—');
  const enc=frame?.magnetic_encoders||[];$('enc').innerHTML=enc.map((v,i)=>`<span class=j>#${i+1}: ${v}${encBase&&encBase[i]!=null?` (${v-encBase[i]>=0?'+':''}${v-encBase[i]})`:''}</span>`).join('');
 }

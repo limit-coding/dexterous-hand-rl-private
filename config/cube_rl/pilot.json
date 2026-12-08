@@ -1,0 +1,39 @@
+{
+  "env": {
+    "scene": {
+      "control": "tendon7",
+      "collision": "mesh",
+      "timestep": 0.001,
+      "cube_edge": 0.054,
+      "cube_mass": 0.12,
+      "friction": 0.8,
+      "kp": 5.0,
+      "kv": 0.08,
+      "torque_limit": 0.35,
+      "dip_ratio": 0.9375
+    },
+    "num_envs": 256,
+    "device": "cuda:0",
+    "backend": "warp",
+    "seed": 0,
+    "control_dt": 0.02,
+    "episode_seconds": 10,
+    "target_degrees": 45,
+    "goal_mode": "random",
+    "tolerance_degrees": 10,
+    "hold_seconds": 0.4,
+    "action_delta": 0.025,
+    "cube_position": [0.0038251280957919973, 0.13162714027292205, 0.2854683580897926],
+    "initial_closure": [0.16648900903651853, 0.18294644205234065, 0.1755583705060416, 0.6890298383347329, 0.626451351246288, 0.8470191222306149, 0.7023598018365377],
+    "reset_noise_m": 0.0005,
+    "position_limit_m": 0.11
+  },
+  "iterations": 128,
+  "horizon": 32,
+  "epochs": 4,
+  "minibatch_size": 2048,
+  "learning_rate": 0.0003,
+  "log_every": 8,
+  "save_every": 64,
+  "max_seconds": 1800
+}

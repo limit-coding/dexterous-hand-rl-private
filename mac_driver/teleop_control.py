@@ -170,29 +170,44 @@ class Controller:
     def initialize(self,owner):
         if self.active or self.initializing or self.hand.isMotorEnabled(self.addr):
             raise ValueError('请先停止并确认电机未使能')
-        if self.hand.checkHandStatus(self.addr)!=1 or self.hand.getFaultCode(self.addr):
-            raise ValueError('初始化前设备或故障检查未通过')
+        status_before=self.hand.checkHandStatus(self.addr)
+        faults_before=[str(getattr(f,'error_code',f)) for f in self.hand.getFaultCode(self.addr)]
         self.owner=owner;self.initializing=True;self.error=None;self.last_init_result=None
         started=self.clock()
-        self.initialization_diagnostics={}
+        self.initialization_diagnostics={'status_before':status_before,'faults_before':faults_before}
         try:
             self.initialization_diagnostics['mode_before']=str(self.hand.getMotorControlMode(self.addr))
             # Do not change velocity config before the firmware's own initialization routine.
-            # Vendor fault-recovery flow first: a motor can hold a latched zero state (reg 0x2120 = 1)
-            # that getFaultCode does not report; initMotorPosition then times out (~5 s, returns 0)
-            # until clearFaultCode is sent. Verified on H15R49G00039 motor 1, 2026-11-07.
+            # Vendor fault-recovery flow first: clears recoverable warnings (e.g. NORM_POS_NEGA_WARN)
+            # and latched zero state (reg 0x2120 = 1) before running initMotorPosition.
             self.touched_enable=True
             self.initialization_diagnostics['clear_fault']=bool(self.hand.clearFaultCode(self.addr))
             self.initialization_count+=1
             self.last_init_result=int(self.hand.initMotorPosition(self.addr))
-            if self.last_init_result!=1:raise RuntimeError('位置初始化失败（SDK返回'+str(self.last_init_result)+'）')
-            if self.hand.getFaultCode(self.addr):raise RuntimeError('初始化后检测到设备故障')
-            self.reason='初始化完成；等待新鲜关节反馈'
+            if self.last_init_result!=1:
+                hint=''
+                if hasattr(self.hand,'getMotorActualCurrent'):
+                    try:
+                        cur_ret,cur=self.hand.getMotorActualCurrent(self.addr)
+                        if cur_ret==1:
+                            currents=[getattr(cur,f'motor{i}_current') for i in range(1,8)]
+                            self.initialization_diagnostics['current_after']=currents
+                            stalled=[(i+1,c) for i,c in enumerate(currents) if abs(c)>300]
+                            if stalled:
+                                detail='、'.join(f'电机{i}({c})' for i,c in stalled)
+                                hint=f'；检测到未使能异常电流 {detail}，疑似零位卡滞，请轻活动对应手指或断电重启后再试'
+                    except Exception:
+                        pass
+                raise RuntimeError('位置初始化失败（SDK返回'+str(self.last_init_result)+hint+'）')
+            if self.hand.getFaultCode(self.addr) or self.hand.checkHandStatus(self.addr)!=1:
+                raise RuntimeError('初始化后检测到设备故障或状态异常')
+            self.reason='初始化完成；等待新鲜反馈'
         except Exception as exc:
             self.error=str(exc);self.reason='初始化失败；已请求失能'
         finally:
             try:
                 self.initialization_diagnostics.update(duration_ms=round((self.clock()-started)*1000),
+                    status_after=self.hand.checkHandStatus(self.addr),
                     faults_after=[str(getattr(f,'error_code',f)) for f in self.hand.getFaultCode(self.addr)])
             except Exception:
                 self.initialization_diagnostics['diagnostic_read_failed']=True
@@ -201,14 +216,19 @@ class Controller:
                 self.stop(reason)
                 self.initializing=False
 
-    def arm(self, owner, frame):
+    def arm(self, owner, frame, raw_motor=False):
         if self.active:
             raise ValueError('已有控制会话，先停止')
         if self.last_init_result!=1:
             raise ValueError('位置初始化尚未成功，禁止使能控制')
         if not isinstance(owner, str) or not 16 <= len(owner) <= 96:
             raise ValueError('无效的浏览器会话')
-        target = measured11(frame)
+        if raw_motor:
+            if not frame.get('connected') or time.time() - frame.get('timestamp', 0) > .5:
+                raise ValueError('没有新鲜的设备反馈')
+            target = None
+        else:
+            target = measured11(frame)
         if self.hand.isMotorEnabled(self.addr):
             raise ValueError('电机已由其他程序使能，拒绝接管')
         if self.hand.checkHandStatus(self.addr) != 1 or self.hand.getFaultCode(self.addr):
@@ -218,9 +238,9 @@ class Controller:
             raise ValueError('当前7路电机位置无效')
         self.error = None
         self.owner = owner
-        self.target = target[:]
-        self.sent = target[:]
-        self.motor_target = None
+        self.target = None if target is None else target[:]
+        self.sent = None if target is None else target[:]
+        self.motor_target = list(motors) if raw_motor else None
         self.motor_sent = list(motors)
         self.resync = False
         self.over_current_frames = 0

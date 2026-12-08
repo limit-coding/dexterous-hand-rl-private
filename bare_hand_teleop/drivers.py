@@ -123,7 +123,7 @@ class GMH15HttpDriver:
             self.lo, self.hi = np.maximum(self.lo, slo), np.minimum(self.hi, shi)
         h, t = self._state()
         self.feedback = self._summarize(h, t)
-        return spec.measured_cmd_from_feedback(h["joints_degrees"])
+        return self._measured_cmd(h.get("joints_degrees"))
 
     def clip_limits(self, lo, hi):
         """Intersect client limits with those fetched from the server."""
@@ -147,7 +147,10 @@ class GMH15HttpDriver:
             self._pending = None
             self._last_sent = None
         self.fault = None
-        r = self._post(dict(action="arm", control_enabled=True))
+        body = dict(action="arm", control_enabled=True)
+        if self.motor_mode:
+            body["raw_motor"] = True
+        r = self._post(body)
         if not r.get("accepted"):
             raise DriverFault(f"arm rejected: {r}")
         self._loop_tick = self._last_ok = time.monotonic()
@@ -162,7 +165,7 @@ class GMH15HttpDriver:
             if t.get("active") and t.get("owner") == self.owner:
                 self.armed = True
                 self.fault = None
-                return spec.measured_cmd_from_feedback(h["joints_degrees"])
+                return self._measured_cmd(h.get("joints_degrees"))
         self.close()
         raise DriverFault(f"arm not confirmed: {t.get('error')} {t.get('reason')}")
 
@@ -267,9 +270,16 @@ class GMH15HttpDriver:
             self._stop.wait(max(0, self.send_period - (time.monotonic() - now)))
 
     @staticmethod
+    def _measured_cmd(joints15):
+        if joints15 and len(joints15) == 15:
+            return spec.measured_cmd_from_feedback(joints15)
+        return np.zeros(spec.N_CMD)
+
+    @staticmethod
     def _summarize(h, t):
+        joints15 = h.get("joints_degrees") or []
         return {
-            "measured": [round(x, 1) for x in spec.measured_cmd_from_feedback(h["joints_degrees"])],
+            "measured": [round(x, 1) for x in spec.measured_cmd_from_feedback(joints15)] if len(joints15) == 15 else [],
             "server_sent": [round(x, 1) for x in (t.get("sent_degrees") or [])],
             "motor_positions": h.get("motor_positions"),
             "motor_sent": t.get("motor_sent"),

@@ -1,0 +1,3231 @@
+{
+  "args": {
+    "axes": "+X,-X",
+    "degrees": "15",
+    "tolerance": "5",
+    "candidates": "256",
+    "copies": "4",
+    "elites": "24",
+    "iterations": "25",
+    "move_steps": "60",
+    "hold_steps": "30",
+    "knots": "8",
+    "init_std": "0.3",
+    "round_trips": "3",
+    "trials": "20",
+    "pos_noise": "0.0005",
+    "rot_noise": "1.0",
+    "seed": "0",
+    "settle_steps": "200",
+    "settle_only": "False",
+    "output": "stage_b/x_axes"
+  },
+  "settle_drift_deg_max_over_envs": 3.204843759536743,
+  "start_motor_targets": [
+    0.16648900508880615,
+    0.18294644355773926,
+    0.17555837333202362,
+    0.6890298128128052,
+    0.6264513731002808,
+    0.8470191359519958,
+    0.7023597955703735
+  ],
+  "axes": {
+    "+X": [
+      {
+        "segment": 0,
+        "direction": "forward",
+        "search_seconds": 1153.3,
+        "best_cost": 1.7450249195098877,
+        "search_success_rate_of_best": 1.0,
+        "exact_success": true,
+        "exact_error_deg": 0.6575952172279358,
+        "perturbed_success": 14,
+        "perturbed_trials": 20,
+        "perturbed_error_deg_median": 1.5279850959777832,
+        "perturbed_drops": 0,
+        "position_deviation_mm": 4.11724853515625,
+        "motor_at_limit_fraction": 0.3095238208770752,
+        "knots": [
+          [
+            -0.573469340801239,
+            0.30364692211151123,
+            -0.2635568678379059,
+            0.35774385929107666,
+            0.41458019614219666,
+            -0.12024197727441788,
+            0.390430748462677
+          ],
+          [
+            -0.36315006017684937,
+            0.03870924934744835,
+            -0.33034446835517883,
+            0.2537374794483185,
+            0.030077055096626282,
+            0.34593358635902405,
+            -0.09795954078435898
+          ],
+          [
+            -0.21899595856666565,
+            -0.01887957751750946,
+            0.1419907808303833,
+            0.24000407755374908,
+            0.2166486233472824,
+            0.3933147192001343,
+            -0.17657536268234253
+          ],
+          [
+            -0.17645111680030823,
+            -0.33537763357162476,
+            0.5957654118537903,
+            0.4660336673259735,
+            0.24178701639175415,
+            0.6079159379005432,
+            0.17319193482398987
+          ],
+          [
+            -0.6266578435897827,
+            -0.24362494051456451,
+            0.7161058783531189,
+            1.0963785648345947,
+            0.046006686985492706,
+            0.19512726366519928,
+            -0.11477784812450409
+          ],
+          [
+            -0.32011643052101135,
+            0.3660178780555725,
+            0.03199908509850502,
+            -0.11593130975961685,
+            0.24643336236476898,
+            0.7921144962310791,
+            0.4102592170238495
+          ],
+          [
+            -0.08721274137496948,
+            0.08075399696826935,
+            0.17758694291114807,
+            -0.6995559930801392,
+            0.6918528079986572,
+            0.07899980992078781,
+            0.6338695883750916
+          ],
+          [
+            -0.14773838222026825,
+            -0.18009185791015625,
+            -0.05779995769262314,
+            -0.0729660838842392,
+            0.27558425068855286,
+            0.6799720525741577,
+            -0.0859670639038086
+          ]
+        ],
+        "history": [
+          {
+            "iteration": 0,
+            "best_cost": 13.516582489013672,
+            "best_success_rate": 0.25,
+            "iteration_min_cost": 13.516582489013672,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 1,
+            "best_cost": 13.516582489013672,
+            "best_success_rate": 0.25,
+            "iteration_min_cost": 15.134719848632812,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 2,
+            "best_cost": 13.37945556640625,
+            "best_success_rate": 0.0,
+            "iteration_min_cost": 13.37945556640625,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 3,
+            "best_cost": 8.950637817382812,
+            "best_success_rate": 0.0,
+            "iteration_min_cost": 8.950637817382812,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 4,
+            "best_cost": 8.950637817382812,
+            "best_success_rate": 0.0,
+            "iteration_min_cost": 16.31557273864746,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 5,
+            "best_cost": 8.950637817382812,
+            "best_success_rate": 0.0,
+            "iteration_min_cost": 10.56726360321045,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 6,
+            "best_cost": 8.16154670715332,
+            "best_success_rate": 0.0,
+            "iteration_min_cost": 8.16154670715332,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 7,
+            "best_cost": 7.9104180335998535,
+            "best_success_rate": 0.25,
+            "iteration_min_cost": 7.9104180335998535,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 8,
+            "best_cost": 6.927252769470215,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 6.927252769470215,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 9,
+            "best_cost": 4.330863952636719,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 4.330863952636719,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 10,
+            "best_cost": 4.212725639343262,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 4.212725639343262,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 11,
+            "best_cost": 4.212725639343262,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 4.411165237426758,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 12,
+            "best_cost": 4.212725639343262,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 5.168001174926758,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 13,
+            "best_cost": 4.212725639343262,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 4.422438144683838,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 14,
+            "best_cost": 4.212725639343262,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 6.008513927459717,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 15,
+            "best_cost": 4.212725639343262,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 4.451051712036133,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 16,
+            "best_cost": 4.162412643432617,
+            "best_success_rate": 0.5,
+            "iteration_min_cost": 4.162412643432617,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 17,
+            "best_cost": 3.309549331665039,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.309549331665039,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 18,
+            "best_cost": 2.606013536453247,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.606013536453247,
+            "candidates_all_copies_success": 5
+          },
+          {
+            "iteration": 19,
+            "best_cost": 2.606013536453247,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.241075038909912,
+            "candidates_all_copies_success": 10
+          },
+          {
+            "iteration": 20,
+            "best_cost": 2.606013536453247,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.03084397315979,
+            "candidates_all_copies_success": 9
+          },
+          {
+            "iteration": 21,
+            "best_cost": 2.327765464782715,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.327765464782715,
+            "candidates_all_copies_success": 12
+          },
+          {
+            "iteration": 22,
+            "best_cost": 2.327765464782715,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.5958807468414307,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 23,
+            "best_cost": 1.7450249195098877,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.7450249195098877,
+            "candidates_all_copies_success": 16
+          },
+          {
+            "iteration": 24,
+            "best_cost": 1.7450249195098877,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.6593563556671143,
+            "candidates_all_copies_success": 16
+          }
+        ]
+      },
+      {
+        "segment": 1,
+        "direction": "return",
+        "search_seconds": 1178.5,
+        "best_cost": 1.8470138311386108,
+        "search_success_rate_of_best": 1.0,
+        "exact_success": true,
+        "exact_error_deg": 0.7596197128295898,
+        "perturbed_success": 16,
+        "perturbed_trials": 20,
+        "perturbed_error_deg_median": 2.1669235229492188,
+        "perturbed_drops": 0,
+        "position_deviation_mm": 8.492514610290527,
+        "motor_at_limit_fraction": 0.43095239996910095,
+        "knots": [
+          [
+            -0.2476879060268402,
+            -0.049862090498209,
+            -0.14499081671237946,
+            -0.09890522807836533,
+            0.6843856573104858,
+            0.06841154396533966,
+            -0.05707160383462906
+          ],
+          [
+            -0.28117746114730835,
+            -0.32638463377952576,
+            0.20059649646282196,
+            -0.16691741347312927,
+            0.6084345579147339,
+            -0.7083104848861694,
+            0.2001679241657257
+          ],
+          [
+            -0.2531243562698364,
+            -0.3590853214263916,
+            -0.23382070660591125,
+            0.10100284963846207,
+            0.1421796977519989,
+            -0.08684142678976059,
+            0.13156533241271973
+          ],
+          [
+            0.07637092471122742,
+            0.05133941024541855,
+            -0.03906000778079033,
+            0.06184784695506096,
+            -0.024470485746860504,
+            -0.22551333904266357,
+            0.19147606194019318
+          ],
+          [
+            0.14124906063079834,
+            -0.21460703015327454,
+            -0.5429040193557739,
+            -0.17771872878074646,
+            0.3325725197792053,
+            -0.15493451058864594,
+            0.36245179176330566
+          ],
+          [
+            -0.12138631939888,
+            -0.3892354369163513,
+            -0.8468528389930725,
+            -0.3065303564071655,
+            -0.6063916087150574,
+            0.13411346077919006,
+            -0.41494423151016235
+          ],
+          [
+            0.10199761390686035,
+            -0.33772775530815125,
+            -0.15179385244846344,
+            -0.16405075788497925,
+            0.25131893157958984,
+            0.4834003150463104,
+            0.19144773483276367
+          ],
+          [
+            0.0717240422964096,
+            -0.14616727828979492,
+            -0.2150665819644928,
+            0.018924208357930183,
+            -0.04354831576347351,
+            -0.3141913414001465,
+            0.16415561735630035
+          ]
+        ],
+        "history": [
+          {
+            "iteration": 0,
+            "best_cost": 14.744820594787598,
+            "best_success_rate": 0.0,
+            "iteration_min_cost": 14.744820594787598,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 1,
+            "best_cost": 6.504000663757324,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 6.504000663757324,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 2,
+            "best_cost": 5.660930156707764,
+            "best_success_rate": 0.5,
+            "iteration_min_cost": 5.660930156707764,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 3,
+            "best_cost": 5.660930156707764,
+            "best_success_rate": 0.5,
+            "iteration_min_cost": 8.010992050170898,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 4,
+            "best_cost": 3.8675434589385986,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 3.8675434589385986,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 5,
+            "best_cost": 3.8675434589385986,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 5.737677574157715,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 6,
+            "best_cost": 3.8675434589385986,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 5.739729881286621,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 7,
+            "best_cost": 3.8675434589385986,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 6.259123802185059,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 8,
+            "best_cost": 3.8675434589385986,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 6.563604831695557,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 9,
+            "best_cost": 3.8675434589385986,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 6.194217681884766,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 10,
+            "best_cost": 3.8675434589385986,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 5.074841499328613,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 11,
+            "best_cost": 3.604015588760376,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 3.604015588760376,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 12,
+            "best_cost": 3.604015588760376,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 4.360239505767822,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 13,
+            "best_cost": 3.604015588760376,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 3.8445096015930176,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 14,
+            "best_cost": 2.8523876667022705,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.8523876667022705,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 15,
+            "best_cost": 2.8523876667022705,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.484154224395752,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 16,
+            "best_cost": 1.8470138311386108,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.8470138311386108,
+            "candidates_all_copies_success": 6
+          },
+          {
+            "iteration": 17,
+            "best_cost": 1.8470138311386108,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.7320384979248047,
+            "candidates_all_copies_success": 7
+          },
+          {
+            "iteration": 18,
+            "best_cost": 1.8470138311386108,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.540572166442871,
+            "candidates_all_copies_success": 7
+          },
+          {
+            "iteration": 19,
+            "best_cost": 1.8470138311386108,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.48649263381958,
+            "candidates_all_copies_success": 9
+          },
+          {
+            "iteration": 20,
+            "best_cost": 1.8470138311386108,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.3315439224243164,
+            "candidates_all_copies_success": 13
+          },
+          {
+            "iteration": 21,
+            "best_cost": 1.8470138311386108,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.3563294410705566,
+            "candidates_all_copies_success": 18
+          },
+          {
+            "iteration": 22,
+            "best_cost": 1.8470138311386108,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.9125977754592896,
+            "candidates_all_copies_success": 22
+          },
+          {
+            "iteration": 23,
+            "best_cost": 1.8470138311386108,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.395880937576294,
+            "candidates_all_copies_success": 42
+          },
+          {
+            "iteration": 24,
+            "best_cost": 1.8470138311386108,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.6308481693267822,
+            "candidates_all_copies_success": 26
+          }
+        ]
+      },
+      {
+        "segment": 2,
+        "direction": "forward",
+        "search_seconds": 1384.0,
+        "best_cost": 1.4217811822891235,
+        "search_success_rate_of_best": 1.0,
+        "exact_success": true,
+        "exact_error_deg": 1.1039996147155762,
+        "perturbed_success": 18,
+        "perturbed_trials": 20,
+        "perturbed_error_deg_median": 1.2065284252166748,
+        "perturbed_drops": 0,
+        "position_deviation_mm": 3.213599681854248,
+        "motor_at_limit_fraction": 0.44285714626312256,
+        "knots": [
+          [
+            0.11949577182531357,
+            -0.10390517860651016,
+            0.10998518019914627,
+            -0.15540020167827606,
+            0.3431464433670044,
+            0.3444586992263794,
+            -0.1450396031141281
+          ],
+          [
+            -0.397620290517807,
+            -0.508496105670929,
+            -0.04230125993490219,
+            -0.10805344581604004,
+            -0.3757832646369934,
+            0.21212881803512573,
+            0.0543849878013134
+          ],
+          [
+            -0.13028234243392944,
+            0.547756552696228,
+            -0.1478547751903534,
+            -0.03814057633280754,
+            -0.09065183997154236,
+            0.12525683641433716,
+            -0.2577439248561859
+          ],
+          [
+            -0.24110101163387299,
+            0.11980903148651123,
+            -0.08508031070232391,
+            -0.046995893120765686,
+            -0.07751871645450592,
+            0.49776703119277954,
+            0.20796503126621246
+          ],
+          [
+            0.026808839291334152,
+            -0.1296461969614029,
+            -0.3822816014289856,
+            -0.051026105880737305,
+            -0.028501242399215698,
+            0.02102549746632576,
+            0.14398525655269623
+          ],
+          [
+            -0.058349862694740295,
+            -0.4107656478881836,
+            -0.07713383436203003,
+            -0.008518720045685768,
+            0.05963439494371414,
+            0.40060147643089294,
+            0.03188563883304596
+          ],
+          [
+            0.02268397808074951,
+            0.5368102192878723,
+            0.7646870613098145,
+            0.03696630895137787,
+            0.4020587205886841,
+            1.0708118677139282,
+            -0.08413863182067871
+          ],
+          [
+            -0.12739180028438568,
+            -0.12687450647354126,
+            0.03480440378189087,
+            -0.03994029760360718,
+            0.01945580542087555,
+            -0.0760236456990242,
+            0.2776506543159485
+          ]
+        ],
+        "history": [
+          {
+            "iteration": 0,
+            "best_cost": 11.849372863769531,
+            "best_success_rate": 0.25,
+            "iteration_min_cost": 11.849372863769531,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 1,
+            "best_cost": 5.707052707672119,
+            "best_success_rate": 0.5,
+            "iteration_min_cost": 5.707052707672119,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 2,
+            "best_cost": 5.707052707672119,
+            "best_success_rate": 0.5,
+            "iteration_min_cost": 6.740315914154053,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 3,
+            "best_cost": 5.707052707672119,
+            "best_success_rate": 0.5,
+            "iteration_min_cost": 7.497815132141113,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 4,
+            "best_cost": 5.707052707672119,
+            "best_success_rate": 0.5,
+            "iteration_min_cost": 6.302830696105957,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 5,
+            "best_cost": 4.947329521179199,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 4.947329521179199,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 6,
+            "best_cost": 2.625577211380005,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.625577211380005,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 7,
+            "best_cost": 2.4196600914001465,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.4196600914001465,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 8,
+            "best_cost": 1.9631445407867432,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.9631445407867432,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 9,
+            "best_cost": 1.9631445407867432,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.680825710296631,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 10,
+            "best_cost": 1.9631445407867432,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.5474486351013184,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 11,
+            "best_cost": 1.8707023859024048,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.8707023859024048,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 12,
+            "best_cost": 1.8707023859024048,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.9014415740966797,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 13,
+            "best_cost": 1.8707023859024048,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.808429002761841,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 14,
+            "best_cost": 1.8707023859024048,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.458805561065674,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 15,
+            "best_cost": 1.8707023859024048,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.640324592590332,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 16,
+            "best_cost": 1.8707023859024048,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.1057143211364746,
+            "candidates_all_copies_success": 8
+          },
+          {
+            "iteration": 17,
+            "best_cost": 1.8707023859024048,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.505589723587036,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 18,
+            "best_cost": 1.8707023859024048,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.4641451835632324,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 19,
+            "best_cost": 1.8707023859024048,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.634035587310791,
+            "candidates_all_copies_success": 5
+          },
+          {
+            "iteration": 20,
+            "best_cost": 1.8707023859024048,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.8997334241867065,
+            "candidates_all_copies_success": 10
+          },
+          {
+            "iteration": 21,
+            "best_cost": 1.8707023859024048,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.1104562282562256,
+            "candidates_all_copies_success": 9
+          },
+          {
+            "iteration": 22,
+            "best_cost": 1.8707023859024048,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.2219059467315674,
+            "candidates_all_copies_success": 5
+          },
+          {
+            "iteration": 23,
+            "best_cost": 1.8707023859024048,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.2680511474609375,
+            "candidates_all_copies_success": 6
+          },
+          {
+            "iteration": 24,
+            "best_cost": 1.4217811822891235,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.4217811822891235,
+            "candidates_all_copies_success": 11
+          }
+        ]
+      },
+      {
+        "segment": 3,
+        "direction": "return",
+        "search_seconds": 966.2,
+        "best_cost": 1.7519495487213135,
+        "search_success_rate_of_best": 1.0,
+        "exact_success": true,
+        "exact_error_deg": 1.336313247680664,
+        "perturbed_success": 18,
+        "perturbed_trials": 20,
+        "perturbed_error_deg_median": 1.4543325901031494,
+        "perturbed_drops": 0,
+        "position_deviation_mm": 10.070181846618652,
+        "motor_at_limit_fraction": 0.3523809611797333,
+        "knots": [
+          [
+            -0.10777749866247177,
+            -0.24137933552265167,
+            0.24973434209823608,
+            -0.08669989556074142,
+            -0.19165219366550446,
+            -0.02459399402141571,
+            -0.7386437654495239
+          ],
+          [
+            0.03957771882414818,
+            0.05672469735145569,
+            -0.50091552734375,
+            0.0797286257147789,
+            0.0918775200843811,
+            0.09161265194416046,
+            0.19580648839473724
+          ],
+          [
+            -0.1333409547805786,
+            -0.23734277486801147,
+            -0.2304532825946808,
+            -0.013739176094532013,
+            -0.26033270359039307,
+            -0.20653560757637024,
+            0.14145629107952118
+          ],
+          [
+            -0.15436767041683197,
+            0.10979928076267242,
+            -0.045448243618011475,
+            0.07728219032287598,
+            0.36604177951812744,
+            -0.040240079164505005,
+            0.052757102996110916
+          ],
+          [
+            -0.41025543212890625,
+            -0.10135892033576965,
+            -0.39936426281929016,
+            -0.6866772770881653,
+            0.8436254262924194,
+            -0.16882792115211487,
+            -0.06730131804943085
+          ],
+          [
+            0.10584892332553864,
+            -0.2774360775947571,
+            -0.185137540102005,
+            -0.036897726356983185,
+            0.1009417399764061,
+            -0.20928674936294556,
+            0.3087676763534546
+          ],
+          [
+            0.15414740145206451,
+            0.21037620306015015,
+            -0.31823137402534485,
+            0.14190807938575745,
+            0.3975341320037842,
+            -0.03817678242921829,
+            0.5925375819206238
+          ],
+          [
+            0.07068806141614914,
+            -0.12788978219032288,
+            0.08655333518981934,
+            0.008218266069889069,
+            0.06644117832183838,
+            0.28908902406692505,
+            -0.19718508422374725
+          ]
+        ],
+        "history": [
+          {
+            "iteration": 0,
+            "best_cost": 7.709537506103516,
+            "best_success_rate": 0.0,
+            "iteration_min_cost": 7.709537506103516,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 1,
+            "best_cost": 7.709537506103516,
+            "best_success_rate": 0.0,
+            "iteration_min_cost": 7.76321268081665,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 2,
+            "best_cost": 7.048562526702881,
+            "best_success_rate": 0.25,
+            "iteration_min_cost": 7.048562526702881,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 3,
+            "best_cost": 6.562963485717773,
+            "best_success_rate": 0.0,
+            "iteration_min_cost": 6.562963485717773,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 4,
+            "best_cost": 5.000679016113281,
+            "best_success_rate": 0.5,
+            "iteration_min_cost": 5.000679016113281,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 5,
+            "best_cost": 5.000679016113281,
+            "best_success_rate": 0.5,
+            "iteration_min_cost": 8.238874435424805,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 6,
+            "best_cost": 5.000679016113281,
+            "best_success_rate": 0.5,
+            "iteration_min_cost": 5.826995849609375,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 7,
+            "best_cost": 5.000679016113281,
+            "best_success_rate": 0.5,
+            "iteration_min_cost": 5.265266418457031,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 8,
+            "best_cost": 2.469794750213623,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.469794750213623,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 9,
+            "best_cost": 2.2070627212524414,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.2070627212524414,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 10,
+            "best_cost": 2.2070627212524414,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.135798454284668,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 11,
+            "best_cost": 2.2070627212524414,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.0360190868377686,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 12,
+            "best_cost": 2.2070627212524414,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.6885416507720947,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 13,
+            "best_cost": 2.2070627212524414,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.6782379150390625,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 14,
+            "best_cost": 2.2070627212524414,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.0092430114746094,
+            "candidates_all_copies_success": 6
+          },
+          {
+            "iteration": 15,
+            "best_cost": 2.2070627212524414,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.399759292602539,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 16,
+            "best_cost": 2.2070627212524414,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.5844762325286865,
+            "candidates_all_copies_success": 5
+          },
+          {
+            "iteration": 17,
+            "best_cost": 2.2070627212524414,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.518343448638916,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 18,
+            "best_cost": 2.059873580932617,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.059873580932617,
+            "candidates_all_copies_success": 13
+          },
+          {
+            "iteration": 19,
+            "best_cost": 2.059873580932617,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.743772029876709,
+            "candidates_all_copies_success": 11
+          },
+          {
+            "iteration": 20,
+            "best_cost": 1.9235318899154663,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.9235318899154663,
+            "candidates_all_copies_success": 22
+          },
+          {
+            "iteration": 21,
+            "best_cost": 1.9235318899154663,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.139404773712158,
+            "candidates_all_copies_success": 23
+          },
+          {
+            "iteration": 22,
+            "best_cost": 1.7519495487213135,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.7519495487213135,
+            "candidates_all_copies_success": 30
+          },
+          {
+            "iteration": 23,
+            "best_cost": 1.7519495487213135,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.8938344717025757,
+            "candidates_all_copies_success": 36
+          },
+          {
+            "iteration": 24,
+            "best_cost": 1.7519495487213135,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.7669847011566162,
+            "candidates_all_copies_success": 40
+          }
+        ]
+      },
+      {
+        "segment": 4,
+        "direction": "forward",
+        "search_seconds": 1002.2,
+        "best_cost": 1.6996798515319824,
+        "search_success_rate_of_best": 1.0,
+        "exact_success": true,
+        "exact_error_deg": 2.7663991451263428,
+        "perturbed_success": 20,
+        "perturbed_trials": 20,
+        "perturbed_error_deg_median": 2.284092426300049,
+        "perturbed_drops": 0,
+        "position_deviation_mm": 6.800775051116943,
+        "motor_at_limit_fraction": 0.34285715222358704,
+        "knots": [
+          [
+            -0.2491166740655899,
+            -0.19336465001106262,
+            0.06828244030475616,
+            -0.09964240342378616,
+            -0.08834485709667206,
+            0.23090589046478271,
+            0.6819363832473755
+          ],
+          [
+            -0.6224191188812256,
+            -0.0116526298224926,
+            -0.12202206999063492,
+            -0.08285055309534073,
+            -0.35032686591148376,
+            0.3490907549858093,
+            0.24631711840629578
+          ],
+          [
+            -0.1694987416267395,
+            0.3334633708000183,
+            -0.08332999050617218,
+            0.0002674385905265808,
+            0.3727456033229828,
+            -0.0019037052989006042,
+            0.19579604268074036
+          ],
+          [
+            0.5843970775604248,
+            -0.34170228242874146,
+            0.2688373029232025,
+            -0.07098057121038437,
+            -0.22681070864200592,
+            -0.0029037445783615112,
+            -0.3287690579891205
+          ],
+          [
+            0.009719684720039368,
+            -0.04058986157178879,
+            -0.48040372133255005,
+            -0.04056122153997421,
+            -0.33176928758621216,
+            0.43788230419158936,
+            0.5709850192070007
+          ],
+          [
+            0.07763572782278061,
+            -0.34090328216552734,
+            -0.007476300001144409,
+            -0.21625681221485138,
+            -0.23350752890110016,
+            -0.41875120997428894,
+            -0.027408838272094727
+          ],
+          [
+            0.1265067458152771,
+            -0.11934033781290054,
+            -0.030083226040005684,
+            0.35697081685066223,
+            0.43077629804611206,
+            -0.16642998158931732,
+            0.4933145344257355
+          ],
+          [
+            -0.23067820072174072,
+            -0.3256998360157013,
+            -0.3552185297012329,
+            -0.08375030755996704,
+            0.3535560369491577,
+            0.2720597982406616,
+            -0.03906465694308281
+          ]
+        ],
+        "history": [
+          {
+            "iteration": 0,
+            "best_cost": 7.908022403717041,
+            "best_success_rate": 0.0,
+            "iteration_min_cost": 7.908022403717041,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 1,
+            "best_cost": 6.987838268280029,
+            "best_success_rate": 0.0,
+            "iteration_min_cost": 6.987838268280029,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 2,
+            "best_cost": 4.6270647048950195,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 4.6270647048950195,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 3,
+            "best_cost": 3.552663564682007,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 3.552663564682007,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 4,
+            "best_cost": 3.013899803161621,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.013899803161621,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 5,
+            "best_cost": 3.013899803161621,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 4.325588226318359,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 6,
+            "best_cost": 3.013899803161621,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 5.287006378173828,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 7,
+            "best_cost": 3.013899803161621,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.678864002227783,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 8,
+            "best_cost": 3.013899803161621,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.5782997608184814,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 9,
+            "best_cost": 3.013899803161621,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.4935593605041504,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 10,
+            "best_cost": 2.819892406463623,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.819892406463623,
+            "candidates_all_copies_success": 6
+          },
+          {
+            "iteration": 11,
+            "best_cost": 1.6996798515319824,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.6996798515319824,
+            "candidates_all_copies_success": 6
+          },
+          {
+            "iteration": 12,
+            "best_cost": 1.6996798515319824,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.6413865089416504,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 13,
+            "best_cost": 1.6996798515319824,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.731886148452759,
+            "candidates_all_copies_success": 5
+          },
+          {
+            "iteration": 14,
+            "best_cost": 1.6996798515319824,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.842829942703247,
+            "candidates_all_copies_success": 11
+          },
+          {
+            "iteration": 15,
+            "best_cost": 1.6996798515319824,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.2536842823028564,
+            "candidates_all_copies_success": 4
+          },
+          {
+            "iteration": 16,
+            "best_cost": 1.6996798515319824,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.452362537384033,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 17,
+            "best_cost": 1.6996798515319824,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.944739818572998,
+            "candidates_all_copies_success": 5
+          },
+          {
+            "iteration": 18,
+            "best_cost": 1.6996798515319824,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.4652652740478516,
+            "candidates_all_copies_success": 20
+          },
+          {
+            "iteration": 19,
+            "best_cost": 1.6996798515319824,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.5922183990478516,
+            "candidates_all_copies_success": 7
+          },
+          {
+            "iteration": 20,
+            "best_cost": 1.6996798515319824,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.564910411834717,
+            "candidates_all_copies_success": 8
+          },
+          {
+            "iteration": 21,
+            "best_cost": 1.6996798515319824,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.3623464107513428,
+            "candidates_all_copies_success": 16
+          },
+          {
+            "iteration": 22,
+            "best_cost": 1.6996798515319824,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.7924888134002686,
+            "candidates_all_copies_success": 13
+          },
+          {
+            "iteration": 23,
+            "best_cost": 1.6996798515319824,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.340546131134033,
+            "candidates_all_copies_success": 14
+          },
+          {
+            "iteration": 24,
+            "best_cost": 1.6996798515319824,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.7433948516845703,
+            "candidates_all_copies_success": 20
+          }
+        ]
+      },
+      {
+        "segment": 5,
+        "direction": "return",
+        "search_seconds": 975.8,
+        "best_cost": 1.6240599155426025,
+        "search_success_rate_of_best": 1.0,
+        "exact_success": true,
+        "exact_error_deg": 1.3697102069854736,
+        "perturbed_success": 17,
+        "perturbed_trials": 20,
+        "perturbed_error_deg_median": 1.4422682523727417,
+        "perturbed_drops": 0,
+        "position_deviation_mm": 9.013250350952148,
+        "motor_at_limit_fraction": 0.5642857551574707,
+        "knots": [
+          [
+            -0.2175920158624649,
+            -0.46472594141960144,
+            -0.08061634004116058,
+            -0.2500573396682739,
+            -0.08837364614009857,
+            0.6887856721878052,
+            0.06916263699531555
+          ],
+          [
+            -0.2966662049293518,
+            -0.40501004457473755,
+            -0.11291304230690002,
+            -0.20012721419334412,
+            0.6592450141906738,
+            -0.10160593688488007,
+            0.017657570540905
+          ],
+          [
+            0.10953502357006073,
+            -0.36969423294067383,
+            -0.3759230077266693,
+            -0.008989140391349792,
+            0.17358656227588654,
+            0.09649240225553513,
+            0.29620012640953064
+          ],
+          [
+            -0.25263339281082153,
+            -0.0730651393532753,
+            -0.3996734619140625,
+            -0.28740596771240234,
+            0.35075634717941284,
+            -0.11162319779396057,
+            -0.1861773580312729
+          ],
+          [
+            0.4704163670539856,
+            -0.2103191316127777,
+            -0.4735383689403534,
+            -0.1409783810377121,
+            -0.494033545255661,
+            0.4565035104751587,
+            0.1889987736940384
+          ],
+          [
+            -0.177403524518013,
+            -0.47043031454086304,
+            0.05448513105511665,
+            0.013360884040594101,
+            -0.24767553806304932,
+            0.2792567014694214,
+            -0.022143416106700897
+          ],
+          [
+            0.07076533138751984,
+            0.10300080478191376,
+            0.443960577249527,
+            0.032025765627622604,
+            0.713005542755127,
+            -0.07241719961166382,
+            0.21153831481933594
+          ],
+          [
+            -0.6012119054794312,
+            0.4032108187675476,
+            -0.3978396952152252,
+            -0.0029111169278621674,
+            -0.008603781461715698,
+            0.07248014211654663,
+            0.37812042236328125
+          ]
+        ],
+        "history": [
+          {
+            "iteration": 0,
+            "best_cost": 5.465260028839111,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 5.465260028839111,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 1,
+            "best_cost": 5.465260028839111,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 5.618490219116211,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 2,
+            "best_cost": 4.838438987731934,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 4.838438987731934,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 3,
+            "best_cost": 4.838438987731934,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 5.195966720581055,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 4,
+            "best_cost": 3.073467969894409,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.073467969894409,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 5,
+            "best_cost": 3.073467969894409,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.241240978240967,
+            "candidates_all_copies_success": 4
+          },
+          {
+            "iteration": 6,
+            "best_cost": 3.073467969894409,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.561509132385254,
+            "candidates_all_copies_success": 8
+          },
+          {
+            "iteration": 7,
+            "best_cost": 2.4480557441711426,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.4480557441711426,
+            "candidates_all_copies_success": 8
+          },
+          {
+            "iteration": 8,
+            "best_cost": 2.146998405456543,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.146998405456543,
+            "candidates_all_copies_success": 10
+          },
+          {
+            "iteration": 9,
+            "best_cost": 2.146998405456543,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.796464204788208,
+            "candidates_all_copies_success": 9
+          },
+          {
+            "iteration": 10,
+            "best_cost": 2.002431631088257,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.002431631088257,
+            "candidates_all_copies_success": 16
+          },
+          {
+            "iteration": 11,
+            "best_cost": 2.002431631088257,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.0052881240844727,
+            "candidates_all_copies_success": 17
+          },
+          {
+            "iteration": 12,
+            "best_cost": 2.002431631088257,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.5494022369384766,
+            "candidates_all_copies_success": 29
+          },
+          {
+            "iteration": 13,
+            "best_cost": 2.002431631088257,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.058957099914551,
+            "candidates_all_copies_success": 26
+          },
+          {
+            "iteration": 14,
+            "best_cost": 2.002431631088257,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.491823673248291,
+            "candidates_all_copies_success": 45
+          },
+          {
+            "iteration": 15,
+            "best_cost": 1.8798019886016846,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.8798019886016846,
+            "candidates_all_copies_success": 38
+          },
+          {
+            "iteration": 16,
+            "best_cost": 1.8798019886016846,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.091447114944458,
+            "candidates_all_copies_success": 33
+          },
+          {
+            "iteration": 17,
+            "best_cost": 1.8798019886016846,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.9317262172698975,
+            "candidates_all_copies_success": 34
+          },
+          {
+            "iteration": 18,
+            "best_cost": 1.8798019886016846,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.4898433685302734,
+            "candidates_all_copies_success": 56
+          },
+          {
+            "iteration": 19,
+            "best_cost": 1.8798019886016846,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.8887126445770264,
+            "candidates_all_copies_success": 70
+          },
+          {
+            "iteration": 20,
+            "best_cost": 1.8455626964569092,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.8455626964569092,
+            "candidates_all_copies_success": 71
+          },
+          {
+            "iteration": 21,
+            "best_cost": 1.8455626964569092,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.9100137948989868,
+            "candidates_all_copies_success": 72
+          },
+          {
+            "iteration": 22,
+            "best_cost": 1.7171696424484253,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.7171696424484253,
+            "candidates_all_copies_success": 91
+          },
+          {
+            "iteration": 23,
+            "best_cost": 1.6240599155426025,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.6240599155426025,
+            "candidates_all_copies_success": 101
+          },
+          {
+            "iteration": 24,
+            "best_cost": 1.6240599155426025,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.7998619079589844,
+            "candidates_all_copies_success": 130
+          }
+        ]
+      }
+    ],
+    "-X": [
+      {
+        "segment": 0,
+        "direction": "forward",
+        "search_seconds": 987.0,
+        "best_cost": 2.296478033065796,
+        "search_success_rate_of_best": 1.0,
+        "exact_success": true,
+        "exact_error_deg": 1.6086796522140503,
+        "perturbed_success": 18,
+        "perturbed_trials": 20,
+        "perturbed_error_deg_median": 2.0333704948425293,
+        "perturbed_drops": 0,
+        "position_deviation_mm": 6.267197608947754,
+        "motor_at_limit_fraction": 0.23333334922790527,
+        "knots": [
+          [
+            0.4567447006702423,
+            0.1982494741678238,
+            0.04069347679615021,
+            0.29176947474479675,
+            0.30661410093307495,
+            -0.038223929703235626,
+            0.19572708010673523
+          ],
+          [
+            -0.2931833863258362,
+            -0.21950626373291016,
+            0.030636250972747803,
+            0.3400678336620331,
+            0.3753910958766937,
+            0.1810377538204193,
+            -0.1596699357032776
+          ],
+          [
+            0.13175804913043976,
+            -0.26035094261169434,
+            0.3492547869682312,
+            0.48452988266944885,
+            0.4838847219944,
+            0.03077498823404312,
+            -0.08798527717590332
+          ],
+          [
+            0.05463551729917526,
+            -0.15353204309940338,
+            -0.6163498759269714,
+            0.4198782742023468,
+            0.3667375445365906,
+            0.36590322852134705,
+            0.7323707342147827
+          ],
+          [
+            -0.010737281292676926,
+            -0.3745133578777313,
+            0.04696914553642273,
+            0.05811825394630432,
+            0.723516583442688,
+            -0.25688889622688293,
+            0.23241108655929565
+          ],
+          [
+            -1.08700692653656,
+            0.037035539746284485,
+            -0.09396452456712723,
+            0.12779885530471802,
+            0.06015471741557121,
+            0.003813013434410095,
+            -0.11204642057418823
+          ],
+          [
+            -0.20578458905220032,
+            -0.14498597383499146,
+            0.008364245295524597,
+            -0.024494949728250504,
+            0.5123549699783325,
+            0.5040077567100525,
+            0.15599296987056732
+          ],
+          [
+            -0.07853098958730698,
+            -0.3548392057418823,
+            0.23151463270187378,
+            -0.04496069252490997,
+            0.3102049231529236,
+            0.3911374807357788,
+            0.07022546976804733
+          ]
+        ],
+        "history": [
+          {
+            "iteration": 0,
+            "best_cost": 28.61981773376465,
+            "best_success_rate": 0.0,
+            "iteration_min_cost": 28.61981773376465,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 1,
+            "best_cost": 20.77890968322754,
+            "best_success_rate": 0.0,
+            "iteration_min_cost": 20.77890968322754,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 2,
+            "best_cost": 19.24126434326172,
+            "best_success_rate": 0.0,
+            "iteration_min_cost": 19.24126434326172,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 3,
+            "best_cost": 11.710163116455078,
+            "best_success_rate": 0.0,
+            "iteration_min_cost": 11.710163116455078,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 4,
+            "best_cost": 9.992321014404297,
+            "best_success_rate": 0.25,
+            "iteration_min_cost": 9.992321014404297,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 5,
+            "best_cost": 8.044144630432129,
+            "best_success_rate": 0.25,
+            "iteration_min_cost": 8.044144630432129,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 6,
+            "best_cost": 7.714259624481201,
+            "best_success_rate": 0.0,
+            "iteration_min_cost": 7.714259624481201,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 7,
+            "best_cost": 7.714259624481201,
+            "best_success_rate": 0.0,
+            "iteration_min_cost": 8.109500885009766,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 8,
+            "best_cost": 4.805445671081543,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 4.805445671081543,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 9,
+            "best_cost": 3.481536626815796,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.481536626815796,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 10,
+            "best_cost": 3.481536626815796,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 4.556775093078613,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 11,
+            "best_cost": 3.481536626815796,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.6085546016693115,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 12,
+            "best_cost": 3.0297155380249023,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.0297155380249023,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 13,
+            "best_cost": 3.0297155380249023,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 4.0770134925842285,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 14,
+            "best_cost": 3.0297155380249023,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.5480902194976807,
+            "candidates_all_copies_success": 5
+          },
+          {
+            "iteration": 15,
+            "best_cost": 3.0297155380249023,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 4.00701904296875,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 16,
+            "best_cost": 3.0297155380249023,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.696284532546997,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 17,
+            "best_cost": 3.0297155380249023,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.9604415893554688,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 18,
+            "best_cost": 3.0297155380249023,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.1151976585388184,
+            "candidates_all_copies_success": 4
+          },
+          {
+            "iteration": 19,
+            "best_cost": 2.3925209045410156,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.3925209045410156,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 20,
+            "best_cost": 2.3925209045410156,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.544118881225586,
+            "candidates_all_copies_success": 9
+          },
+          {
+            "iteration": 21,
+            "best_cost": 2.296478033065796,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.296478033065796,
+            "candidates_all_copies_success": 7
+          },
+          {
+            "iteration": 22,
+            "best_cost": 2.296478033065796,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.2708568572998047,
+            "candidates_all_copies_success": 9
+          },
+          {
+            "iteration": 23,
+            "best_cost": 2.296478033065796,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.530813694000244,
+            "candidates_all_copies_success": 10
+          },
+          {
+            "iteration": 24,
+            "best_cost": 2.296478033065796,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.737701892852783,
+            "candidates_all_copies_success": 13
+          }
+        ]
+      },
+      {
+        "segment": 1,
+        "direction": "return",
+        "search_seconds": 625.3,
+        "best_cost": 1.645324468612671,
+        "search_success_rate_of_best": 1.0,
+        "exact_success": true,
+        "exact_error_deg": 1.6055124998092651,
+        "perturbed_success": 20,
+        "perturbed_trials": 20,
+        "perturbed_error_deg_median": 1.3416531085968018,
+        "perturbed_drops": 0,
+        "position_deviation_mm": 5.872140884399414,
+        "motor_at_limit_fraction": 0.30714288353919983,
+        "knots": [
+          [
+            -0.09373483806848526,
+            0.15732625126838684,
+            -0.3718528747558594,
+            0.6349827647209167,
+            0.010428890585899353,
+            0.001574091613292694,
+            0.05510811507701874
+          ],
+          [
+            0.05508139729499817,
+            -0.5904209017753601,
+            -0.2031414657831192,
+            0.21986688673496246,
+            0.5041347146034241,
+            0.30036911368370056,
+            0.027443408966064453
+          ],
+          [
+            -0.24783948063850403,
+            0.2588955760002136,
+            -0.10507992655038834,
+            0.2127305567264557,
+            0.8435072898864746,
+            0.04278046637773514,
+            -0.23911982774734497
+          ],
+          [
+            -0.03932514414191246,
+            0.10234116017818451,
+            -0.060120709240436554,
+            1.0294626951217651,
+            -1.1526528596878052,
+            0.1265089511871338,
+            -0.2628970742225647
+          ],
+          [
+            -0.024426370859146118,
+            0.2489122450351715,
+            -0.26165539026260376,
+            0.22575750946998596,
+            0.2427070587873459,
+            -0.16306860744953156,
+            0.47288796305656433
+          ],
+          [
+            -0.3264687955379486,
+            -0.2445501983165741,
+            0.02837119624018669,
+            0.2372484803199768,
+            -0.1307024359703064,
+            -0.04088025540113449,
+            0.37118905782699585
+          ],
+          [
+            0.14493876695632935,
+            -0.5044870972633362,
+            -0.003946612123399973,
+            -0.13773567974567413,
+            0.23906952142715454,
+            0.45082366466522217,
+            0.9791215658187866
+          ],
+          [
+            -0.15789547562599182,
+            -0.04766988009214401,
+            -0.5068655014038086,
+            -0.05210639536380768,
+            0.2658224105834961,
+            0.1509428173303604,
+            0.38707271218299866
+          ]
+        ],
+        "history": [
+          {
+            "iteration": 0,
+            "best_cost": 6.378910541534424,
+            "best_success_rate": 0.5,
+            "iteration_min_cost": 6.378910541534424,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 1,
+            "best_cost": 6.378910541534424,
+            "best_success_rate": 0.5,
+            "iteration_min_cost": 7.828199863433838,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 2,
+            "best_cost": 6.378910541534424,
+            "best_success_rate": 0.5,
+            "iteration_min_cost": 6.466988563537598,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 3,
+            "best_cost": 4.205317497253418,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 4.205317497253418,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 4,
+            "best_cost": 4.205317497253418,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 6.403237342834473,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 5,
+            "best_cost": 2.969815969467163,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.969815969467163,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 6,
+            "best_cost": 2.969815969467163,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.3545022010803223,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 7,
+            "best_cost": 2.969815969467163,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.4046812057495117,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 8,
+            "best_cost": 2.4594221115112305,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.4594221115112305,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 9,
+            "best_cost": 2.4594221115112305,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 4.722784996032715,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 10,
+            "best_cost": 2.4594221115112305,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.421298027038574,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 11,
+            "best_cost": 2.4594221115112305,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.7202484607696533,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 12,
+            "best_cost": 2.4594221115112305,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.695286750793457,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 13,
+            "best_cost": 2.4594221115112305,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.6208603382110596,
+            "candidates_all_copies_success": 6
+          },
+          {
+            "iteration": 14,
+            "best_cost": 2.4594221115112305,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.280888080596924,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 15,
+            "best_cost": 2.2111244201660156,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.2111244201660156,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 16,
+            "best_cost": 2.2111244201660156,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.415177345275879,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 17,
+            "best_cost": 2.2111244201660156,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.574791431427002,
+            "candidates_all_copies_success": 8
+          },
+          {
+            "iteration": 18,
+            "best_cost": 1.7550525665283203,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.7550525665283203,
+            "candidates_all_copies_success": 14
+          },
+          {
+            "iteration": 19,
+            "best_cost": 1.7550525665283203,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.0649592876434326,
+            "candidates_all_copies_success": 9
+          },
+          {
+            "iteration": 20,
+            "best_cost": 1.7550525665283203,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.2393977642059326,
+            "candidates_all_copies_success": 16
+          },
+          {
+            "iteration": 21,
+            "best_cost": 1.7550525665283203,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.3365139961242676,
+            "candidates_all_copies_success": 26
+          },
+          {
+            "iteration": 22,
+            "best_cost": 1.7550525665283203,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.9981470108032227,
+            "candidates_all_copies_success": 32
+          },
+          {
+            "iteration": 23,
+            "best_cost": 1.645324468612671,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.645324468612671,
+            "candidates_all_copies_success": 39
+          },
+          {
+            "iteration": 24,
+            "best_cost": 1.645324468612671,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.6885747909545898,
+            "candidates_all_copies_success": 45
+          }
+        ]
+      },
+      {
+        "segment": 2,
+        "direction": "forward",
+        "search_seconds": 624.0,
+        "best_cost": 1.6573116779327393,
+        "search_success_rate_of_best": 1.0,
+        "exact_success": true,
+        "exact_error_deg": 1.4783403873443604,
+        "perturbed_success": 20,
+        "perturbed_trials": 20,
+        "perturbed_error_deg_median": 1.3439500331878662,
+        "perturbed_drops": 0,
+        "position_deviation_mm": 10.175454139709473,
+        "motor_at_limit_fraction": 0.523809552192688,
+        "knots": [
+          [
+            -0.11610841006040573,
+            0.2545235753059387,
+            -0.15279901027679443,
+            -0.0059579890221357346,
+            0.1611812561750412,
+            -0.01840459555387497,
+            0.41393613815307617
+          ],
+          [
+            -0.17355729639530182,
+            -0.10824119299650192,
+            -0.5095075964927673,
+            -0.02646493911743164,
+            -0.16158893704414368,
+            0.030711349099874496,
+            -0.12957322597503662
+          ],
+          [
+            -0.10449159145355225,
+            -0.23906143009662628,
+            -0.7071614265441895,
+            0.2539988160133362,
+            0.25173112750053406,
+            -0.1569863110780716,
+            0.7423474788665771
+          ],
+          [
+            0.02511872909963131,
+            -0.15434281527996063,
+            -0.05277013033628464,
+            -0.26902565360069275,
+            0.13083630800247192,
+            0.2485123723745346,
+            0.3531707525253296
+          ],
+          [
+            0.034686967730522156,
+            -0.019306853413581848,
+            -0.3578365445137024,
+            0.04292762279510498,
+            -0.41898077726364136,
+            0.4152589738368988,
+            0.1985723227262497
+          ],
+          [
+            0.1512637734413147,
+            -0.562869668006897,
+            -1.3473293781280518,
+            -0.09610211104154587,
+            -0.2994101047515869,
+            0.8490842580795288,
+            -0.25825807452201843
+          ],
+          [
+            -0.3725578188896179,
+            0.4267016649246216,
+            -0.5763222575187683,
+            0.29954272508621216,
+            0.23648396134376526,
+            0.11151272803544998,
+            0.2713688611984253
+          ],
+          [
+            -0.016773656010627747,
+            -0.1136259138584137,
+            0.3233107626438141,
+            -0.036051422357559204,
+            0.12257075309753418,
+            0.1950119435787201,
+            0.008884072303771973
+          ]
+        ],
+        "history": [
+          {
+            "iteration": 0,
+            "best_cost": 4.057592391967773,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 4.057592391967773,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 1,
+            "best_cost": 4.057592391967773,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 4.996174335479736,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 2,
+            "best_cost": 4.057592391967773,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 5.994085311889648,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 3,
+            "best_cost": 2.8723793029785156,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.8723793029785156,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 4,
+            "best_cost": 2.8723793029785156,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 4.462582111358643,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 5,
+            "best_cost": 2.8723793029785156,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.4375510215759277,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 6,
+            "best_cost": 2.8723793029785156,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 4.289891242980957,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 7,
+            "best_cost": 2.285810947418213,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.285810947418213,
+            "candidates_all_copies_success": 5
+          },
+          {
+            "iteration": 8,
+            "best_cost": 2.285810947418213,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.1877522468566895,
+            "candidates_all_copies_success": 5
+          },
+          {
+            "iteration": 9,
+            "best_cost": 1.6774369478225708,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.6774369478225708,
+            "candidates_all_copies_success": 9
+          },
+          {
+            "iteration": 10,
+            "best_cost": 1.6774369478225708,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.1204094886779785,
+            "candidates_all_copies_success": 6
+          },
+          {
+            "iteration": 11,
+            "best_cost": 1.6774369478225708,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.6509056091308594,
+            "candidates_all_copies_success": 12
+          },
+          {
+            "iteration": 12,
+            "best_cost": 1.6774369478225708,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.9332456588745117,
+            "candidates_all_copies_success": 7
+          },
+          {
+            "iteration": 13,
+            "best_cost": 1.6774369478225708,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.9208827018737793,
+            "candidates_all_copies_success": 19
+          },
+          {
+            "iteration": 14,
+            "best_cost": 1.6774369478225708,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.1473355293273926,
+            "candidates_all_copies_success": 9
+          },
+          {
+            "iteration": 15,
+            "best_cost": 1.6774369478225708,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.787440776824951,
+            "candidates_all_copies_success": 21
+          },
+          {
+            "iteration": 16,
+            "best_cost": 1.6774369478225708,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.66953444480896,
+            "candidates_all_copies_success": 21
+          },
+          {
+            "iteration": 17,
+            "best_cost": 1.6774369478225708,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.8541651964187622,
+            "candidates_all_copies_success": 25
+          },
+          {
+            "iteration": 18,
+            "best_cost": 1.6774369478225708,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.532604217529297,
+            "candidates_all_copies_success": 27
+          },
+          {
+            "iteration": 19,
+            "best_cost": 1.6573116779327393,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.6573116779327393,
+            "candidates_all_copies_success": 36
+          },
+          {
+            "iteration": 20,
+            "best_cost": 1.6573116779327393,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.046168804168701,
+            "candidates_all_copies_success": 30
+          },
+          {
+            "iteration": 21,
+            "best_cost": 1.6573116779327393,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.1240954399108887,
+            "candidates_all_copies_success": 36
+          },
+          {
+            "iteration": 22,
+            "best_cost": 1.6573116779327393,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.7864594459533691,
+            "candidates_all_copies_success": 45
+          },
+          {
+            "iteration": 23,
+            "best_cost": 1.6573116779327393,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.7539775371551514,
+            "candidates_all_copies_success": 50
+          },
+          {
+            "iteration": 24,
+            "best_cost": 1.6573116779327393,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.8347806930541992,
+            "candidates_all_copies_success": 73
+          }
+        ]
+      },
+      {
+        "segment": 3,
+        "direction": "return",
+        "search_seconds": 637.6,
+        "best_cost": 1.6787875890731812,
+        "search_success_rate_of_best": 1.0,
+        "exact_success": true,
+        "exact_error_deg": 2.87325119972229,
+        "perturbed_success": 19,
+        "perturbed_trials": 20,
+        "perturbed_error_deg_median": 2.078701972961426,
+        "perturbed_drops": 0,
+        "position_deviation_mm": 7.726901054382324,
+        "motor_at_limit_fraction": 0.37857145071029663,
+        "knots": [
+          [
+            0.5296329259872437,
+            -0.49906396865844727,
+            0.13581673800945282,
+            -0.2416626662015915,
+            -0.0037036165595054626,
+            -0.0861048698425293,
+            0.591147780418396
+          ],
+          [
+            0.15855419635772705,
+            -0.11590825021266937,
+            0.005473703145980835,
+            0.4237906038761139,
+            0.08143682032823563,
+            -0.23022371530532837,
+            0.2583853304386139
+          ],
+          [
+            -0.4455406665802002,
+            -0.2261156439781189,
+            0.09371726214885712,
+            -0.18607904016971588,
+            -0.15671922266483307,
+            0.5276269912719727,
+            0.1312532126903534
+          ],
+          [
+            0.04916779696941376,
+            0.2002861052751541,
+            -0.04263097792863846,
+            -0.06022512912750244,
+            0.09322334825992584,
+            -0.35035380721092224,
+            0.009375356137752533
+          ],
+          [
+            -0.276536762714386,
+            -0.08014097809791565,
+            -0.7837609052658081,
+            -0.5182780623435974,
+            -0.28809916973114014,
+            0.4385089576244354,
+            0.2984209954738617
+          ],
+          [
+            -0.019316229969263077,
+            -0.13475261628627777,
+            -0.10466748476028442,
+            -0.004084736108779907,
+            -0.15982307493686676,
+            0.20209787786006927,
+            -0.5640478134155273
+          ],
+          [
+            0.0574660561978817,
+            0.05853553116321564,
+            0.7170512676239014,
+            -0.09118088334798813,
+            0.25393417477607727,
+            0.2978980243206024,
+            -0.1501791775226593
+          ],
+          [
+            -0.21558652818202972,
+            0.009311895817518234,
+            -0.2277025729417801,
+            -0.07552607357501984,
+            0.6868016719818115,
+            -0.04501690715551376,
+            0.5688934326171875
+          ]
+        ],
+        "history": [
+          {
+            "iteration": 0,
+            "best_cost": 3.8411402702331543,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.8411402702331543,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 1,
+            "best_cost": 3.8411402702331543,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 4.294656753540039,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 2,
+            "best_cost": 3.8411402702331543,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 5.480314254760742,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 3,
+            "best_cost": 3.8411402702331543,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 4.345917701721191,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 4,
+            "best_cost": 3.705230951309204,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 3.705230951309204,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 5,
+            "best_cost": 2.746178150177002,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.746178150177002,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 6,
+            "best_cost": 2.746178150177002,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.886155605316162,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 7,
+            "best_cost": 2.746178150177002,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.7358286380767822,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 8,
+            "best_cost": 2.5792150497436523,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.5792150497436523,
+            "candidates_all_copies_success": 5
+          },
+          {
+            "iteration": 9,
+            "best_cost": 2.2160916328430176,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 2.2160916328430176,
+            "candidates_all_copies_success": 7
+          },
+          {
+            "iteration": 10,
+            "best_cost": 2.2160916328430176,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 2.953129291534424,
+            "candidates_all_copies_success": 5
+          },
+          {
+            "iteration": 11,
+            "best_cost": 2.060033082962036,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.060033082962036,
+            "candidates_all_copies_success": 10
+          },
+          {
+            "iteration": 12,
+            "best_cost": 2.060033082962036,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.996363878250122,
+            "candidates_all_copies_success": 9
+          },
+          {
+            "iteration": 13,
+            "best_cost": 2.060033082962036,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.324525833129883,
+            "candidates_all_copies_success": 11
+          },
+          {
+            "iteration": 14,
+            "best_cost": 2.060033082962036,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.4098622798919678,
+            "candidates_all_copies_success": 17
+          },
+          {
+            "iteration": 15,
+            "best_cost": 2.060033082962036,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.185150623321533,
+            "candidates_all_copies_success": 27
+          },
+          {
+            "iteration": 16,
+            "best_cost": 2.0555520057678223,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.0555520057678223,
+            "candidates_all_copies_success": 28
+          },
+          {
+            "iteration": 17,
+            "best_cost": 1.8395806550979614,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.8395806550979614,
+            "candidates_all_copies_success": 18
+          },
+          {
+            "iteration": 18,
+            "best_cost": 1.8395806550979614,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.21917986869812,
+            "candidates_all_copies_success": 21
+          },
+          {
+            "iteration": 19,
+            "best_cost": 1.8395806550979614,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.9605660438537598,
+            "candidates_all_copies_success": 38
+          },
+          {
+            "iteration": 20,
+            "best_cost": 1.8395806550979614,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.9255986213684082,
+            "candidates_all_copies_success": 30
+          },
+          {
+            "iteration": 21,
+            "best_cost": 1.6787875890731812,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.6787875890731812,
+            "candidates_all_copies_success": 40
+          },
+          {
+            "iteration": 22,
+            "best_cost": 1.6787875890731812,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.0149600505828857,
+            "candidates_all_copies_success": 43
+          },
+          {
+            "iteration": 23,
+            "best_cost": 1.6787875890731812,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.264249324798584,
+            "candidates_all_copies_success": 47
+          },
+          {
+            "iteration": 24,
+            "best_cost": 1.6787875890731812,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.809207797050476,
+            "candidates_all_copies_success": 35
+          }
+        ]
+      },
+      {
+        "segment": 4,
+        "direction": "forward",
+        "search_seconds": 622.4,
+        "best_cost": 1.2476645708084106,
+        "search_success_rate_of_best": 1.0,
+        "exact_success": true,
+        "exact_error_deg": 0.8261363506317139,
+        "perturbed_success": 20,
+        "perturbed_trials": 20,
+        "perturbed_error_deg_median": 1.387652039527893,
+        "perturbed_drops": 0,
+        "position_deviation_mm": 6.724679470062256,
+        "motor_at_limit_fraction": 0.47857144474983215,
+        "knots": [
+          [
+            0.25163063406944275,
+            -0.4933507442474365,
+            -0.842890739440918,
+            0.01680046319961548,
+            0.09922164678573608,
+            0.021939724683761597,
+            0.27636346220970154
+          ],
+          [
+            -0.12068706750869751,
+            -0.03717246651649475,
+            -0.23124849796295166,
+            0.0394781231880188,
+            -0.37899506092071533,
+            0.07111862301826477,
+            0.09257446974515915
+          ],
+          [
+            -0.10475122183561325,
+            -0.14553284645080566,
+            -0.3094767928123474,
+            -0.03995078057050705,
+            0.04253692924976349,
+            0.0594790019094944,
+            -0.26131337881088257
+          ],
+          [
+            -0.44700855016708374,
+            -0.37409359216690063,
+            -0.17085924744606018,
+            0.11497519910335541,
+            -0.08300837874412537,
+            -0.049288101494312286,
+            0.05902188643813133
+          ],
+          [
+            -0.08258327841758728,
+            0.2333262860774994,
+            0.12207908928394318,
+            -0.20567801594734192,
+            -0.06028061360120773,
+            -0.7300397753715515,
+            0.5133472681045532
+          ],
+          [
+            0.040223509073257446,
+            -0.16582328081130981,
+            -0.3290441334247589,
+            -0.04051484540104866,
+            0.29530417919158936,
+            0.10498585551977158,
+            0.0859704241156578
+          ],
+          [
+            -0.6286004781723022,
+            -0.11103858798742294,
+            -0.41151636838912964,
+            0.0050382837653160095,
+            -0.06989576667547226,
+            0.14562398195266724,
+            0.020356260240077972
+          ],
+          [
+            -0.41689157485961914,
+            0.00029973313212394714,
+            -0.25961026549339294,
+            -0.00019278563559055328,
+            0.38835570216178894,
+            0.2618538439273834,
+            0.38751956820487976
+          ]
+        ],
+        "history": [
+          {
+            "iteration": 0,
+            "best_cost": 9.21552562713623,
+            "best_success_rate": 0.25,
+            "iteration_min_cost": 9.21552562713623,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 1,
+            "best_cost": 5.856815814971924,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 5.856815814971924,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 2,
+            "best_cost": 5.856815814971924,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 6.6288652420043945,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 3,
+            "best_cost": 5.856815814971924,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 6.3738298416137695,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 4,
+            "best_cost": 5.300394058227539,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 5.300394058227539,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 5,
+            "best_cost": 3.6799845695495605,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.6799845695495605,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 6,
+            "best_cost": 3.6799845695495605,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 4.555571556091309,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 7,
+            "best_cost": 3.6799845695495605,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 4.132101058959961,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 8,
+            "best_cost": 3.6799845695495605,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 4.937310218811035,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 9,
+            "best_cost": 3.093043565750122,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.093043565750122,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 10,
+            "best_cost": 2.490328788757324,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.490328788757324,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 11,
+            "best_cost": 2.1152055263519287,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.1152055263519287,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 12,
+            "best_cost": 2.1152055263519287,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.6498398780822754,
+            "candidates_all_copies_success": 6
+          },
+          {
+            "iteration": 13,
+            "best_cost": 2.1152055263519287,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.518867254257202,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 14,
+            "best_cost": 2.1152055263519287,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.373807668685913,
+            "candidates_all_copies_success": 8
+          },
+          {
+            "iteration": 15,
+            "best_cost": 2.1152055263519287,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.160205841064453,
+            "candidates_all_copies_success": 7
+          },
+          {
+            "iteration": 16,
+            "best_cost": 1.6007537841796875,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.6007537841796875,
+            "candidates_all_copies_success": 9
+          },
+          {
+            "iteration": 17,
+            "best_cost": 1.281538963317871,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.281538963317871,
+            "candidates_all_copies_success": 10
+          },
+          {
+            "iteration": 18,
+            "best_cost": 1.281538963317871,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.4089751243591309,
+            "candidates_all_copies_success": 14
+          },
+          {
+            "iteration": 19,
+            "best_cost": 1.2476645708084106,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.2476645708084106,
+            "candidates_all_copies_success": 12
+          },
+          {
+            "iteration": 20,
+            "best_cost": 1.2476645708084106,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.0351996421813965,
+            "candidates_all_copies_success": 15
+          },
+          {
+            "iteration": 21,
+            "best_cost": 1.2476645708084106,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.67612886428833,
+            "candidates_all_copies_success": 9
+          },
+          {
+            "iteration": 22,
+            "best_cost": 1.2476645708084106,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.756579875946045,
+            "candidates_all_copies_success": 17
+          },
+          {
+            "iteration": 23,
+            "best_cost": 1.2476645708084106,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.668370008468628,
+            "candidates_all_copies_success": 26
+          },
+          {
+            "iteration": 24,
+            "best_cost": 1.2476645708084106,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 1.6617934703826904,
+            "candidates_all_copies_success": 25
+          }
+        ]
+      },
+      {
+        "segment": 5,
+        "direction": "return",
+        "search_seconds": 628.7,
+        "best_cost": 2.003805637359619,
+        "search_success_rate_of_best": 1.0,
+        "exact_success": true,
+        "exact_error_deg": 1.1662092208862305,
+        "perturbed_success": 10,
+        "perturbed_trials": 20,
+        "perturbed_error_deg_median": 2.7710301876068115,
+        "perturbed_drops": 0,
+        "position_deviation_mm": 10.071574211120605,
+        "motor_at_limit_fraction": 0.43095239996910095,
+        "knots": [
+          [
+            0.3140675127506256,
+            -0.4117810130119324,
+            -0.43177640438079834,
+            0.17253315448760986,
+            -0.03694480285048485,
+            0.020259402692317963,
+            0.02983958274126053
+          ],
+          [
+            0.05984984338283539,
+            -0.04059477150440216,
+            -0.1257113218307495,
+            0.007989229634404182,
+            0.042114004492759705,
+            0.3361380100250244,
+            0.4751405715942383
+          ],
+          [
+            0.3725249469280243,
+            -0.44899457693099976,
+            0.007735356688499451,
+            0.07570401579141617,
+            0.22718137502670288,
+            -0.04972754418849945,
+            0.006768450140953064
+          ],
+          [
+            0.5653946995735168,
+            -0.08340363949537277,
+            0.32545575499534607,
+            -0.11608123034238815,
+            -0.32080474495887756,
+            -0.0702969878911972,
+            0.3154233992099762
+          ],
+          [
+            -0.08187548816204071,
+            0.3812490403652191,
+            -0.3683340549468994,
+            -0.13215821981430054,
+            -0.24626579880714417,
+            0.11384601891040802,
+            0.09376673400402069
+          ],
+          [
+            -0.024391695857048035,
+            -0.27315041422843933,
+            0.07855165749788284,
+            -0.05433084815740585,
+            -0.6262621879577637,
+            0.6500053405761719,
+            0.09195761382579803
+          ],
+          [
+            -0.3804892897605896,
+            0.7262190580368042,
+            0.17091619968414307,
+            0.1847963035106659,
+            -0.08015060424804688,
+            0.17284870147705078,
+            0.08700209856033325
+          ],
+          [
+            0.49898380041122437,
+            0.07028645277023315,
+            0.11433842778205872,
+            -0.44668513536453247,
+            -0.4810175895690918,
+            0.4569247364997864,
+            0.564200222492218
+          ]
+        ],
+        "history": [
+          {
+            "iteration": 0,
+            "best_cost": 12.592121124267578,
+            "best_success_rate": 0.0,
+            "iteration_min_cost": 12.592121124267578,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 1,
+            "best_cost": 6.740821838378906,
+            "best_success_rate": 0.25,
+            "iteration_min_cost": 6.740821838378906,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 2,
+            "best_cost": 6.055245876312256,
+            "best_success_rate": 0.5,
+            "iteration_min_cost": 6.055245876312256,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 3,
+            "best_cost": 6.055245876312256,
+            "best_success_rate": 0.5,
+            "iteration_min_cost": 6.448398590087891,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 4,
+            "best_cost": 5.817349433898926,
+            "best_success_rate": 0.5,
+            "iteration_min_cost": 5.817349433898926,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 5,
+            "best_cost": 5.593216419219971,
+            "best_success_rate": 0.75,
+            "iteration_min_cost": 5.593216419219971,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 6,
+            "best_cost": 2.5389113426208496,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.5389113426208496,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 7,
+            "best_cost": 2.5389113426208496,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.4885730743408203,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 8,
+            "best_cost": 2.5389113426208496,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.348275661468506,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 9,
+            "best_cost": 2.4411540031433105,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.4411540031433105,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 10,
+            "best_cost": 2.4411540031433105,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.5330443382263184,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 11,
+            "best_cost": 2.4411540031433105,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.8519277572631836,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 12,
+            "best_cost": 2.4411540031433105,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.8510756492614746,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 13,
+            "best_cost": 2.4411540031433105,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.5323989391326904,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 14,
+            "best_cost": 2.4411540031433105,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.645948648452759,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 15,
+            "best_cost": 2.4411540031433105,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.0833888053894043,
+            "candidates_all_copies_success": 0
+          },
+          {
+            "iteration": 16,
+            "best_cost": 2.4411540031433105,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.847005605697632,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 17,
+            "best_cost": 2.003805637359619,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.003805637359619,
+            "candidates_all_copies_success": 4
+          },
+          {
+            "iteration": 18,
+            "best_cost": 2.003805637359619,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.65732479095459,
+            "candidates_all_copies_success": 3
+          },
+          {
+            "iteration": 19,
+            "best_cost": 2.003805637359619,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 4.392899513244629,
+            "candidates_all_copies_success": 2
+          },
+          {
+            "iteration": 20,
+            "best_cost": 2.003805637359619,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.781006336212158,
+            "candidates_all_copies_success": 5
+          },
+          {
+            "iteration": 21,
+            "best_cost": 2.003805637359619,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.165243148803711,
+            "candidates_all_copies_success": 1
+          },
+          {
+            "iteration": 22,
+            "best_cost": 2.003805637359619,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.29653263092041,
+            "candidates_all_copies_success": 5
+          },
+          {
+            "iteration": 23,
+            "best_cost": 2.003805637359619,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 2.3071510791778564,
+            "candidates_all_copies_success": 5
+          },
+          {
+            "iteration": 24,
+            "best_cost": 2.003805637359619,
+            "best_success_rate": 1.0,
+            "iteration_min_cost": 3.1839542388916016,
+            "candidates_all_copies_success": 7
+          }
+        ]
+      }
+    ]
+  }
+}

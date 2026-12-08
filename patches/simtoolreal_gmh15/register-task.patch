@@ -1,0 +1,12 @@
+diff --git a/isaacgymenvs/tasks/__init__.py b/isaacgymenvs/tasks/__init__.py
+index f2ca570..96b0634 100644
+--- a/isaacgymenvs/tasks/__init__.py
++++ b/isaacgymenvs/tasks/__init__.py
+@@ -29,2 +29,3 @@
+ from .simtoolreal.env import SimToolReal
++from .gmh15_cube import GMH15Cube
+
+@@ -33,2 +34,3 @@ isaacgym_task_map = {
+     "SimToolReal": SimToolReal,
++    "GMH15Cube": GMH15Cube,
+ }
