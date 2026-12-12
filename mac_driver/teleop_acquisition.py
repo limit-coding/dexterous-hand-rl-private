@@ -97,11 +97,16 @@ def hardware_worker(side, port, expected_sn, states, statuses, targets, heartbea
             positions = hand.getMotorPosition(addr)
             motors = [getattr(positions, f'motor{i}_pos') for i in range(1, 8)]
             magnetic = list(hand.getJointMagneticEncoder(addr))
-            ret,degrees=0,[]
-            if time.monotonic()>=joint_retry_after:
+            ret, degrees = 0, []
+            if len(motors) == 7 and len(magnetic) == 8:
                 ret, degrees = kin.forwardKinematicParse(hand_type, motors, magnetic, hw, True)
-                joint_retry_after=0 if ret==1 else time.monotonic()+2
             valid = ret == 1 and len(degrees) == 15
+            if valid:
+                joint_error = None
+            elif len(magnetic) != 8:
+                joint_error = f'磁编码器读数不完整({len(magnetic)}/8)'
+            else:
+                joint_error = f'官方编码器正解失败(ret={ret}, len={len(degrees)})'
             sequence += 1
             frame = dict(connected=True, error=None, sn=sn, hand=side.upper()+'_HAND',
                 motor_only=motor_only,
@@ -116,7 +121,7 @@ def hardware_worker(side, port, expected_sn, states, statuses, targets, heartbea
                 coordinate_unit='SDK native (physical unit not documented)', full_taxel_coordinate_map_available=False,
                 joints_degrees=list(degrees) if valid else [], motor_positions=motors,
                 magnetic_encoders=magnetic, hardware_version=hw,
-                joint_error=None if valid else ('官方编码器正解失败（7路电机反馈均为0，未执行初始化）' if all(v==0 for v in motors) else '官方编码器正解失败'),
+                joint_error=joint_error,
                 joint_source='SDK forwardKinematicParse: measured motors + encoders')
             frame['device_diagnostics']=device_diagnostics
             cur_ret, cur = hand.getMotorActualCurrent(addr)

@@ -1,3 +1,38 @@
+# Local calibration dry-run outputs
+/config/gmh15_left_tactile_calib.json
+/config/gmh15_right_tactile_calib.json
+
+# Keep only source code, configs, and docs under simtoolreal_runs/
+/simtoolreal_runs/**
+!/simtoolreal_runs/**/
+!/simtoolreal_runs/**/*.py
+!/simtoolreal_runs/**/*.sh
+!/simtoolreal_runs/**/*.c
+!/simtoolreal_runs/**/*.xml
+!/simtoolreal_runs/**/*.urdf
+!/simtoolreal_runs/**/*.md
+
+/simtoolreal_runs/**/进展.md
+/simtoolreal_runs/**/后台训练进展.md
+/simtoolreal_runs/**/status.md
+/simtoolreal_runs/cone5_tracking_20261119/训练监控报告.md
+/simtoolreal_runs/palm_tag_ppo/continuous_hand/CLI交接.md
+
+!/simtoolreal_runs/stable60_v2/固定轴60秒候选/config.yaml
+!/simtoolreal_runs/stable60_v2/固定轴60秒候选/controller.json
+!/simtoolreal_runs/stable60_v2/接触奖励_28600/config.yaml
+!/simtoolreal_runs/stable60_v2/接触奖励_28600/controller.json
+!/simtoolreal_runs/supermimic_grasp/confirm_grasps.json
+!/simtoolreal_runs/supermimic_grasp/recommended_grasp.json
+!/simtoolreal_runs/palm_tag_ppo/continuous_hand/持续实验/第八轮/entry_anchor_mixed7.json
+
+/simtoolreal_runs/**/render_assets/
+/simtoolreal_runs/**/videos/
+/simtoolreal_runs/**/frames/
+/simtoolreal_runs/environment_3090.sh
+/simtoolreal_runs/environment_a800.sh
+/simtoolreal_runs/palm_tag_ppo/continuous_hand/a800_env.sh
+
 # Local Python environments and generated caches
 .venv*
 venv/

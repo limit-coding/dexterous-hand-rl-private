@@ -55,11 +55,15 @@ def sample(side, port, expected_sn):
             magnetic = list(hand.getJointMagneticEncoder(addr))
             degrees = []
             angle_ret = 0
-            if time.monotonic() >= joint_retry_after:
+            if len(motors) == 7 and len(magnetic) == 8:
                 angle_ret, degrees = kinematics.forwardKinematicParse(hand_type, motors, magnetic, hardware_version, True)
-                joint_retry_after = 0 if angle_ret == 1 else time.monotonic() + 2
-            joint_error = None if angle_ret == 1 and len(degrees) == 15 else '官方编码器正解失败'
-            if joint_error:
+            if angle_ret == 1 and len(degrees) == 15:
+                joint_error = None
+            elif len(magnetic) != 8:
+                joint_error = f'磁编码器读数不完整({len(magnetic)}/8)'
+                degrees = []
+            else:
+                joint_error = f'官方编码器正解失败(ret={angle_ret}, len={len(degrees)})'
                 degrees = []
             press = [{'model': p.model_name, 'xyz': [p.x, p.y, p.z],
                       'force': round(float(p.force_value) * .1, 3), 'slot': i}
