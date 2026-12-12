@@ -1,0 +1,204 @@
+task:
+  name: GMH15Cube
+  physics_engine: ${..physics_engine}
+  env:
+    numEnvs: 3072
+    envSpacing: 0.7
+    episodeLength: 3001
+    control: measured7
+    targetDegrees: 15
+    targetToleranceDegrees: 5
+    initialToleranceDegrees: 5
+    holdSteps: 1
+    rewardMode: dense
+    goalSwitch: immediate
+    augmentedState: true
+    actionMode: delta
+    residualScale: 0.25
+    actionDelta: 0.025
+    friction: 0.8
+    controlFrequencyInv: 4
+    clipObservations: 10.0
+    clipActions: 1.0
+    enableCameraSensors: false
+    goodResetBoundary: 0
+    goalRequireStill: false
+    axisSpinScale: 100
+    spinMaxRate: 3.0
+    spinPositionRadius: 0.09
+    goalAxis:
+    - 1
+    - 0
+    - 0
+    successBonus: 35
+  sim:
+    dt: 0.005
+    substeps: 5
+    up_axis: z
+    use_gpu_pipeline: true
+    gravity:
+    - 0.0
+    - 0.0
+    - -9.81
+    physx:
+      num_threads: 4
+      solver_type: 1
+      use_gpu: true
+      num_position_iterations: 8
+      num_velocity_iterations: 2
+      contact_offset: 0.0005
+      rest_offset: 0.0
+      bounce_threshold_velocity: 0.2
+      max_depenetration_velocity: 1.0
+      default_buffer_size_multiplier: 5.0
+      max_gpu_contact_pairs: 8388608
+      num_subscenes: 4
+      contact_collection: 2
+train:
+  params:
+    seed: ${...seed}
+    algo:
+      name: a2c_continuous
+    model:
+      name: continuous_a2c_logstd
+    network:
+      name: actor_critic
+      separate: false
+      space:
+        continuous:
+          mu_activation: None
+          sigma_activation: None
+          mu_init:
+            name: default
+          sigma_init:
+            name: const_initializer
+            val: 0
+          fixed_sigma: coef_cond
+      mlp:
+        units:
+        - 1024
+        - 1024
+        - 512
+        - 512
+        activation: elu
+        d2rl: false
+        initializer:
+          name: default
+        regularizer:
+          name: None
+      rnn:
+        name: lstm
+        units: 1024
+        layers: 1
+        before_mlp: true
+        layer_norm: true
+    load_checkpoint: ${if:${...checkpoint},True,False}
+    load_path: ${...checkpoint}
+    config:
+      name: ${resolve_default:SimToolRealLSTMAsymmetricPPO,${....experiment}}
+      device_name: ${resolve_default:cuda:0,${....rl_device}}
+      env_name: rlgpu
+      multi_gpu: ${....multi_gpu}
+      ppo: true
+      mixed_precision: true
+      normalize_input: true
+      normalize_value: true
+      normalize_advantage: true
+      reward_shaper:
+        scale_value: 0.01
+      num_actors: ${....task.env.numEnvs}
+      gamma: 0.99
+      tau: 0.95
+      learning_rate: 0.0001
+      lr_schedule: adaptive
+      schedule_type: standard
+      kl_threshold: 0.016
+      score_to_win: 1000000
+      max_epochs: 30000
+      max_frames: 100000000000000
+      save_best_after: 10
+      save_frequency: 100
+      print_stats: true
+      grad_norm: 1.0
+      entropy_coef: 0.0
+      truncate_grads: true
+      e_clip: 0.1
+      minibatch_size: 12288
+      mini_epochs: 2
+      critic_coef: 4.0
+      clip_value: true
+      horizon_length: 16
+      seq_length: 16
+      bounds_loss_coef: 0.0001
+      defer_summaries_sec: ${if:${....pbt},240,5}
+      summaries_interval_sec_min: ${if:${....pbt},60,5}
+      summaries_interval_sec_max: 300
+      good_reset_boundary: 0
+      use_others_experience: lf
+      off_policy_ratio: 1.0
+      expl_type: mixed_expl_learn_param
+      expl_reward_coef_embd_size: 32
+      expl_reward_coef_scale: 0.002
+      expl_reward_type: entropy
+      expl_coef_block_size: 512
+      player:
+        deterministic: false
+        games_num: 100000
+        print_stats: false
+      central_value_config:
+        minibatch_size: 12288
+        mini_epochs: 2
+        learning_rate: 0.0001
+        kl_threshold: 0.016
+        clip_value: true
+        normalize_input: true
+        truncate_grads: true
+        network:
+          name: actor_critic
+          central_value: true
+          mlp:
+            units:
+            - 1024
+            - 1024
+            - 512
+            - 512
+            activation: elu
+            d2rl: false
+            initializer:
+              name: default
+            regularizer:
+              name: None
+      expl_reward_coef: 0.0
+pbt:
+  enabled: false
+task_name: ${task.name}
+experiment: 00_GMH15CubeV2_measured7_s0
+num_envs: ''
+seed: 0
+torch_deterministic: false
+max_iterations: ''
+physics_engine: physx
+pipeline: gpu
+sim_device: cuda:0
+rl_device: cuda:0
+graphics_device_id: 0
+num_threads: 4
+solver_type: 1
+num_subscenes: 4
+test: false
+checkpoint: /tmp/lc_gmh15/artifacts/3090/spinX/review_20261119_first/model.pth
+checkpoint_yaml: ''
+sigma: ''
+multi_gpu: false
+wandb_activate: false
+wandb_group: ''
+wandb_name: ${train.params.config.name}
+wandb_entity: ''
+wandb_project: isaacgymenvs
+wandb_tags: []
+wandb_logcode_dir: ''
+capture_video: false
+capture_video_freq: 1464
+capture_video_len: 100
+force_render: false
+headless: true

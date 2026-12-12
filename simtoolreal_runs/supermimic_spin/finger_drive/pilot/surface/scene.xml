@@ -1,0 +1,5 @@
+<mujoco><compiler angle="radian" meshdir="/tmp/lc_gmh15/code/assets/gmh15"/><asset>
+      <mesh name="p" file="right_palm_link.STL"/><mesh name="s" file="right_index_camera_link_0.STL"/></asset>
+      <worldbody><body pos="0 0 .22" quat=".70710678 .70710678 0 0"><geom name="palm" type="mesh" mesh="p"/>
+      <geom name="housing" type="mesh" mesh="s" pos="-.00451373698510787 .0201 -.03511" euler="-.833566385941898 0 0"/></body>
+      <body><freejoint/><geom name="cube" type="box" size=".027 .027 .027"/></body></worldbody></mujoco>

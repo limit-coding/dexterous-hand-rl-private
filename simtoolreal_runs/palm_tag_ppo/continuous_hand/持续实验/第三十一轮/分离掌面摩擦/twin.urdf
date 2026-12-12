@@ -1,0 +1,12 @@
+<robot name="instrumented_cube">
+  <link name="cube">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.12"/>
+      <inertia ixx="0.00005832" iyy="0.00005832" izz="0.00005832" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual><geometry><box size="0.054 0.054 0.054"/></geometry></visual>
+    <collision name="fingers"><geometry><box size="0.054 0.054 0.054"/></geometry></collision>
+    <collision name="palm"><geometry><box size="0.054 0.054 0.054"/></geometry></collision>
+  </link>
+</robot>

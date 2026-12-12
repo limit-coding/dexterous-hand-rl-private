@@ -1,0 +1,7 @@
+<robot name="cube">
+  <link name="cube">
+    <inertial><mass value="0.12"/><inertia ixx="0.00005832" iyy="0.00005832" izz="0.00005832" ixy="0" ixz="0" iyz="0"/></inertial>
+    <collision name="finger_surface"><geometry><box size="0.054 0.054 0.054"/></geometry></collision>
+    <collision name="palm_surface"><geometry><box size="0.054 0.054 0.054"/></geometry></collision>
+  </link>
+</robot>
